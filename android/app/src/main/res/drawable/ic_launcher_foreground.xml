@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple branded launcher foreground: a white packing-box glyph on transparent,
+     safe within the adaptive icon mask area. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,24 L78,36 L78,72 L54,84 L30,72 L30,36 Z M54,24 L54,54 M54,54 L30,36 M54,54 L78,36" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeWidth="0"
+        android:pathData="M36,39 L54,49 L54,78 L36,68 Z" />
+    <path
+        android:fillColor="#FFCA28"
+        android:pathData="M54,49 L72,39 L72,68 L54,78 Z" />
+    <path
+        android:fillColor="#E8F5E9"
+        android:pathData="M36,39 L54,29 L72,39 L54,49 Z" />
+</vector>

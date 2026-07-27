@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy backup rules for API < 31 -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="ybt_secure_prefs.xml" />
+    <exclude domain="database" path="ybt_cache.db" />
+</full-backup-content>
