@@ -1,0 +1,1050 @@
+/**
+ * YBT Packer Service — Theme System
+ * Version: 1.0
+ *
+ * Features:
+ *   🌗  Full dark mode (auto / manual toggle)
+ *   🎨  8 accent color presets
+ *   🪟  Glass morphism effects
+ *   ✨  Smooth transitions & hover effects
+ *   📐  Consistent spacing & typography
+ *   🧩  Component-level design tokens
+ *   📱  Responsive breakpoint adjustments
+ *   💾  Persisted via localStorage + user meta
+ */
+
+/* ==========================================================================
+   BASE THEME — Light (default)
+   ========================================================================== */
+:root {
+  /* -- Surface palette -- */
+  --ybt-surface:                #ffffff;
+  --ybt-surface-secondary:      #f8fafc;
+  --ybt-surface-tertiary:       #f1f5f9;
+  --ybt-surface-hover:          #f0fdfa;
+  --ybt-surface-active:         #ccfbf1;
+
+  /* -- Text palette -- */
+  --ybt-text-primary:           #0f172a;
+  --ybt-text-secondary:         #475569;
+  --ybt-text-tertiary:          #94a3b8;
+  --ybt-text-inverse:           #ffffff;
+  --ybt-text-link:              var(--ybt-primary);
+
+  /* -- Border palette -- */
+  --ybt-border:                 #e2e8f0;
+  --ybt-border-light:           #f1f5f9;
+  --ybt-border-focus:           var(--ybt-primary);
+
+  /* -- Shadow palette -- */
+  --ybt-shadow-sm:              0 1px 2px rgba(0,0,0,0.04);
+  --ybt-shadow-md:              0 4px 12px rgba(0,0,0,0.06);
+  --ybt-shadow-lg:              0 8px 32px rgba(0,0,0,0.10);
+  --ybt-shadow-xl:              0 12px 48px rgba(0,0,0,0.15);
+
+  /* -- Glass morphism (light) -- */
+  --ybt-glass-bg:               rgba(255,255,255,0.72);
+  --ybt-glass-border:           rgba(255,255,255,0.30);
+  --ybt-glass-shadow:           0 8px 32px rgba(0,0,0,0.06);
+  --ybt-glass-blur:             12px;
+
+  /* -- Accent overlays -- */
+  --ybt-primary-subtle:         rgba(13,148,136,0.08);
+  --ybt-primary-glow:           rgba(13,148,136,0.20);
+
+  /* -- Component tokens -- */
+  --ybt-card-radius:            12px;
+  --ybt-input-radius:           8px;
+  --ybt-button-radius:          8px;
+  --ybt-badge-radius:           6px;
+  --ybt-modal-radius:           16px;
+
+  /* -- Transitions -- */
+  --ybt-transition-fast:        0.15s ease;
+  --ybt-transition-normal:      0.25s ease;
+  --ybt-transition-slow:        0.4s ease;
+
+  /* -- Typography scale -- */
+  --ybt-font-xs:                11px;
+  --ybt-font-sm:                12px;
+  --ybt-font-base:              14px;
+  --ybt-font-lg:                16px;
+  --ybt-font-xl:                20px;
+  --ybt-font-2xl:               28px;
+  --ybt-font-3xl:               36px;
+
+  /* -- Spacing scale -- */
+  --ybt-space-xs:               4px;
+  --ybt-space-sm:               8px;
+  --ybt-space-md:               16px;
+  --ybt-space-lg:               24px;
+  --ybt-space-xl:               32px;
+  --ybt-space-2xl:              48px;
+}
+
+/* ==========================================================================
+   DARK THEME
+   ========================================================================== */
+body.ybt-theme-dark,
+.ybt-theme-dark {
+  /* -- Surface palette -- */
+  --ybt-surface:                #0f172a;
+  --ybt-surface-secondary:      #1e293b;
+  --ybt-surface-tertiary:       #334155;
+  --ybt-surface-hover:          #1a2a3a;
+  --ybt-surface-active:         #1e3a3a;
+
+  /* -- Text palette -- */
+  --ybt-text-primary:           #f1f5f9;
+  --ybt-text-secondary:         #cbd5e1;
+  --ybt-text-tertiary:          #64748b;
+  --ybt-text-inverse:           #0f172a;
+  --ybt-text-link:              #5eead4;
+
+  /* -- Border palette -- */
+  --ybt-border:                 #334155;
+  --ybt-border-light:           #1e293b;
+  --ybt-border-focus:           #5eead4;
+
+  /* -- Shadow palette -- */
+  --ybt-shadow-sm:              0 1px 2px rgba(0,0,0,0.2);
+  --ybt-shadow-md:              0 4px 12px rgba(0,0,0,0.3);
+  --ybt-shadow-lg:              0 8px 32px rgba(0,0,0,0.4);
+  --ybt-shadow-xl:              0 12px 48px rgba(0,0,0,0.5);
+
+  /* -- Glass morphism (dark) -- */
+  --ybt-glass-bg:               rgba(15,23,42,0.75);
+  --ybt-glass-border:           rgba(51,65,85,0.50);
+  --ybt-glass-shadow:           0 8px 32px rgba(0,0,0,0.3);
+  --ybt-glass-blur:             12px;
+
+  /* -- Accent overlays -- */
+  --ybt-primary-subtle:         rgba(94,234,212,0.08);
+  --ybt-primary-glow:           rgba(94,234,212,0.15);
+}
+
+/* ==========================================================================
+   ACCENT COLOR PRESETS
+   ========================================================================== */
+
+/* Teal (default) — already set via ybt-tokens.css */
+body.ybt-accent-teal {
+  --ybt-primary: #0B7A70;
+  --ybt-primary-dark: #096056;
+  --ybt-primary-light: #0D9488;
+  --ybt-primary-subtle: rgba(11,122,112,0.08);
+  --ybt-primary-glow: rgba(11,122,112,0.20);
+}
+
+/* Blue */
+body.ybt-accent-blue {
+  --ybt-primary: #2563EB;
+  --ybt-primary-dark: #1D4ED8;
+  --ybt-primary-light: #3B82F6;
+  --ybt-primary-subtle: rgba(37,99,235,0.08);
+  --ybt-primary-glow: rgba(37,99,235,0.20);
+}
+
+/* Purple */
+body.ybt-accent-purple {
+  --ybt-primary: #7C3AED;
+  --ybt-primary-dark: #6D28D9;
+  --ybt-primary-light: #8B5CF6;
+  --ybt-primary-subtle: rgba(124,58,237,0.08);
+  --ybt-primary-glow: rgba(124,58,237,0.20);
+}
+
+/* Pink */
+body.ybt-accent-pink {
+  --ybt-primary: #DB2777;
+  --ybt-primary-dark: #BE185D;
+  --ybt-primary-light: #EC4899;
+  --ybt-primary-subtle: rgba(219,39,119,0.08);
+  --ybt-primary-glow: rgba(219,39,119,0.20);
+}
+
+/* Amber */
+body.ybt-accent-amber {
+  --ybt-primary: #D97706;
+  --ybt-primary-dark: #B45309;
+  --ybt-primary-light: #F59E0B;
+  --ybt-primary-subtle: rgba(217,119,6,0.08);
+  --ybt-primary-glow: rgba(217,119,6,0.20);
+}
+
+/* Emerald */
+body.ybt-accent-emerald {
+  --ybt-primary: #059669;
+  --ybt-primary-dark: #047857;
+  --ybt-primary-light: #10B981;
+  --ybt-primary-subtle: rgba(5,150,105,0.08);
+  --ybt-primary-glow: rgba(5,150,105,0.20);
+}
+
+/* Rose */
+body.ybt-accent-rose {
+  --ybt-primary: #E11D48;
+  --ybt-primary-dark: #BE123C;
+  --ybt-primary-light: #FB7185;
+  --ybt-primary-subtle: rgba(225,29,72,0.08);
+  --ybt-primary-glow: rgba(225,29,72,0.20);
+}
+
+/* Indigo */
+body.ybt-accent-indigo {
+  --ybt-primary: #4F46E5;
+  --ybt-primary-dark: #4338CA;
+  --ybt-primary-light: #6366F1;
+  --ybt-primary-subtle: rgba(79,70,229,0.08);
+  --ybt-primary-glow: rgba(79,70,229,0.20);
+}
+
+/* ==========================================================================
+   COMPONENT ENHANCEMENTS
+   ========================================================================== */
+
+/* -- Cards -- */
+.ybt-card,
+.card,
+.ybt-settings-card {
+  background: var(--ybt-surface);
+  border: 1px solid var(--ybt-border);
+  border-radius: var(--ybt-card-radius);
+  box-shadow: var(--ybt-shadow-sm);
+  transition: box-shadow var(--ybt-transition-normal),
+              transform var(--ybt-transition-normal),
+              background var(--ybt-transition-normal);
+}
+.ybt-card:hover,
+.card:hover {
+  box-shadow: var(--ybt-shadow-md);
+}
+
+/* -- Glass cards (morphism) -- */
+.ybt-glass-card {
+  background: var(--ybt-glass-bg);
+  backdrop-filter: blur(var(--ybt-glass-blur));
+  -webkit-backdrop-filter: blur(var(--ybt-glass-blur));
+  border: 1px solid var(--ybt-glass-border);
+  border-radius: var(--ybt-card-radius);
+  box-shadow: var(--ybt-glass-shadow);
+  transition: all var(--ybt-transition-normal);
+}
+.ybt-glass-card:hover {
+  box-shadow: var(--ybt-shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* -- Buttons -- */
+.ybt-btn,
+.button,
+.wp-core-ui .button-primary {
+  border-radius: var(--ybt-button-radius) !important;
+  transition: all var(--ybt-transition-fast) !important;
+  font-weight: 500 !important;
+}
+.ybt-btn:hover,
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--ybt-primary-glow);
+}
+.ybt-btn-primary,
+.wp-core-ui .button-primary {
+  background: var(--ybt-primary) !important;
+  border-color: var(--ybt-primary) !important;
+}
+.ybt-btn-primary:hover {
+  background: var(--ybt-primary-dark) !important;
+  border-color: var(--ybt-primary-dark) !important;
+}
+
+/* -- Inputs -- */
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="date"],
+textarea,
+select {
+  border-radius: var(--ybt-input-radius) !important;
+  border-color: var(--ybt-border) !important;
+  background: var(--ybt-surface) !important;
+  color: var(--ybt-text-primary) !important;
+  transition: border-color var(--ybt-transition-fast),
+              box-shadow var(--ybt-transition-fast) !important;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--ybt-border-focus) !important;
+  box-shadow: 0 0 0 3px var(--ybt-primary-subtle) !important;
+}
+
+/* -- Badges / Tags -- */
+.ybt-badge,
+.badge-glass,
+.ybt-status-badge {
+  border-radius: var(--ybt-badge-radius);
+  font-size: var(--ybt-font-sm);
+  padding: 3px 10px;
+  transition: all var(--ybt-transition-fast);
+}
+
+/* -- Tables -- */
+.wp-list-table,
+.ybt-table,
+table.widefat {
+  border-radius: var(--ybt-card-radius);
+  overflow: hidden;
+  box-shadow: var(--ybt-shadow-sm);
+}
+.wp-list-table thead th,
+.ybt-table thead th {
+  background: var(--ybt-surface-secondary);
+  color: var(--ybt-text-secondary);
+  font-weight: 600;
+  font-size: var(--ybt-font-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--ybt-border);
+}
+.wp-list-table tbody td,
+.ybt-table tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ybt-border-light);
+  color: var(--ybt-text-primary);
+}
+.wp-list-table tbody tr:hover,
+.ybt-table tbody tr:hover {
+  background: var(--ybt-surface-hover);
+}
+.wp-list-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* -- Notices / Alerts -- */
+.ybt-notice,
+.notice {
+  border-radius: var(--ybt-card-radius) !important;
+  border-left-width: 4px !important;
+  box-shadow: var(--ybt-shadow-sm) !important;
+}
+
+/* -- Modals -- */
+.ybt-modal-overlay .ybt-modal {
+  border-radius: var(--ybt-modal-radius);
+  background: var(--ybt-surface);
+  box-shadow: var(--ybt-shadow-xl);
+  border: 1px solid var(--ybt-border);
+}
+
+/* -- Progress bars -- */
+.ybt-progress-bar {
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--ybt-surface-tertiary);
+}
+.ybt-progress-bar .ybt-progress-fill {
+  border-radius: 999px;
+  background: var(--ybt-primary);
+  transition: width var(--ybt-transition-slow);
+}
+
+/* -- Tabs -- */
+.ybt-nav-tab,
+.nav-tab {
+  border-radius: var(--ybt-input-radius) var(--ybt-input-radius) 0 0 !important;
+  transition: all var(--ybt-transition-fast);
+}
+.ybt-nav-tab-active,
+.nav-tab-active {
+  border-bottom-color: var(--ybt-primary) !important;
+  color: var(--ybt-primary) !important;
+}
+
+/* -- Tooltips -- */
+.ybt-tooltip {
+  position: relative;
+}
+.ybt-tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  background: var(--ybt-text-primary);
+  color: var(--ybt-text-inverse);
+  font-size: var(--ybt-font-xs);
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ybt-transition-fast);
+}
+.ybt-tooltip:hover::after {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+
+@keyframes ybtFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ybtFadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ybtFadeInDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ybtScaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ybtSlideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ybtPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+@keyframes ybtShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes ybtSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* -- Apply animations to components -- */
+.ybt-animate-fade-in {
+  animation: ybtFadeIn var(--ybt-transition-normal) ease;
+}
+.ybt-animate-up {
+  animation: ybtFadeInUp var(--ybt-transition-normal) ease;
+}
+.ybt-animate-scale {
+  animation: ybtScaleIn var(--ybt-transition-normal) ease;
+}
+.ybt-animate-pulse {
+  animation: ybtPulse 2s infinite;
+}
+
+/* -- Staggered children animation -- */
+.ybt-stagger > * {
+  opacity: 0;
+  animation: ybtFadeInUp 0.4s ease forwards;
+}
+.ybt-stagger > *:nth-child(1)  { animation-delay: 0.02s; }
+.ybt-stagger > *:nth-child(2)  { animation-delay: 0.06s; }
+.ybt-stagger > *:nth-child(3)  { animation-delay: 0.10s; }
+.ybt-stagger > *:nth-child(4)  { animation-delay: 0.14s; }
+.ybt-stagger > *:nth-child(5)  { animation-delay: 0.18s; }
+.ybt-stagger > *:nth-child(6)  { animation-delay: 0.22s; }
+.ybt-stagger > *:nth-child(7)  { animation-delay: 0.26s; }
+.ybt-stagger > *:nth-child(8)  { animation-delay: 0.30s; }
+.ybt-stagger > *:nth-child(9)  { animation-delay: 0.34s; }
+.ybt-stagger > *:nth-child(10) { animation-delay: 0.38s; }
+
+/* -- Skeleton loading shimmer -- */
+.ybt-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--ybt-surface-tertiary) 25%,
+    var(--ybt-surface) 50%,
+    var(--ybt-surface-tertiary) 75%
+  );
+  background-size: 200% 100%;
+  animation: ybtShimmer 1.5s infinite;
+  border-radius: 6px;
+  color: transparent !important;
+  user-select: none;
+}
+
+/* ==========================================================================
+   LAYOUT ENHANCEMENTS
+   ========================================================================== */
+
+/* -- Responsive grid helpers -- */
+.ybt-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--ybt-space-lg);
+}
+.ybt-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--ybt-space-lg);
+}
+.ybt-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--ybt-space-md);
+}
+
+/* -- Flex helpers -- */
+.ybt-flex { display: flex; }
+.ybt-flex-center { display: flex; align-items: center; justify-content: center; }
+.ybt-flex-between { display: flex; align-items: center; justify-content: space-between; }
+.ybt-flex-gap-sm { gap: var(--ybt-space-sm); }
+.ybt-flex-gap-md { gap: var(--ybt-space-md); }
+
+/* -- Spacing helpers -- */
+.ybt-mt-sm { margin-top: var(--ybt-space-sm); }
+.ybt-mt-md { margin-top: var(--ybt-space-md); }
+.ybt-mt-lg { margin-top: var(--ybt-space-lg); }
+.ybt-mb-sm { margin-bottom: var(--ybt-space-sm); }
+.ybt-mb-md { margin-bottom: var(--ybt-space-md); }
+.ybt-mb-lg { margin-bottom: var(--ybt-space-lg); }
+.ybt-p-sm { padding: var(--ybt-space-sm); }
+.ybt-p-md { padding: var(--ybt-space-md); }
+.ybt-p-lg { padding: var(--ybt-space-lg); }
+
+/* -- Text utilities -- */
+.ybt-text-xs { font-size: var(--ybt-font-xs); }
+.ybt-text-sm { font-size: var(--ybt-font-sm); }
+.ybt-text-base { font-size: var(--ybt-font-base); }
+.ybt-text-lg { font-size: var(--ybt-font-lg); }
+.ybt-text-xl { font-size: var(--ybt-font-xl); }
+.ybt-text-2xl { font-size: var(--ybt-font-2xl); }
+.ybt-text-muted { color: var(--ybt-text-tertiary); }
+.ybt-text-primary { color: var(--ybt-primary); }
+
+/* ==========================================================================
+   SCROLLBAR STYLING
+   ========================================================================== */
+.ybt-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.ybt-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ybt-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--ybt-text-tertiary);
+  border-radius: 3px;
+}
+.ybt-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--ybt-text-secondary);
+}
+
+/* ==========================================================================
+   DARK MODE SPECIFIC OVERRIDES FOR WP ADMIN
+   ========================================================================== */
+body.ybt-theme-dark #wpwrap,
+body.ybt-theme-dark #wpbody,
+body.ybt-theme-dark #adminmenumain,
+body.ybt-theme-dark #adminmenuwrap {
+  background: var(--ybt-surface) !important;
+}
+body.ybt-theme-dark #adminmenu,
+body.ybt-theme-dark #adminmenuback,
+body.ybt-theme-dark #adminmenuwrap {
+  background: var(--ybt-surface-secondary) !important;
+}
+body.ybt-theme-dark #adminmenu a {
+  color: var(--ybt-text-secondary) !important;
+}
+body.ybt-theme-dark #adminmenu li.wp-has-current-submenu a,
+body.ybt-theme-dark #adminmenu li.current a {
+  color: var(--ybt-primary) !important;
+}
+body.ybt-theme-dark #wpadminbar {
+  background: var(--ybt-surface-secondary) !important;
+}
+body.ybt-theme-dark #wpadminbar .ab-item,
+body.ybt-theme-dark #wpadminbar a.ab-item,
+body.ybt-theme-dark #wpadminbar > #wp-toolbar span.ab-label {
+  color: var(--ybt-text-secondary) !important;
+}
+body.ybt-theme-dark .wp-submenu {
+  background: var(--ybt-surface-tertiary) !important;
+}
+body.ybt-theme-dark #wpcontent {
+  background: var(--ybt-surface) !important;
+}
+body.ybt-theme-dark #wpfooter {
+  color: var(--ybt-text-tertiary) !important;
+}
+body.ybt-theme-dark .notice,
+body.ybt-theme-dark .updated {
+  background: var(--ybt-surface-secondary) !important;
+  border-color: var(--ybt-border) !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 782px) {
+  :root {
+    --ybt-card-radius: 8px;
+    --ybt-space-lg: 16px;
+    --ybt-space-xl: 24px;
+  }
+  .ybt-grid-2,
+  .ybt-grid-3,
+  .ybt-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   THEME CUSTOMIZER PANEL
+   ========================================================================== */
+.ybt-theme-customizer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  background: var(--ybt-surface);
+  border: 1px solid var(--ybt-border);
+  border-radius: var(--ybt-modal-radius);
+  box-shadow: var(--ybt-shadow-xl);
+  z-index: 100000;
+  animation: ybtScaleIn 0.2s ease;
+}
+.ybt-theme-cz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ybt-border);
+  background: var(--ybt-surface-secondary);
+}
+.ybt-theme-cz-header strong {
+  font-size: 16px;
+  color: var(--ybt-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ybt-theme-cz-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--ybt-text-tertiary);
+  padding: 0 4px;
+  line-height: 1;
+}
+.ybt-theme-cz-close:hover {
+  color: var(--ybt-text-primary);
+}
+.ybt-theme-cz-body {
+  padding: 20px;
+}
+.ybt-theme-cz-section {
+  margin-bottom: 20px;
+}
+.ybt-theme-cz-label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ybt-text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* -- Radio group -- */
+.ybt-theme-cz-radio-group {
+  display: flex;
+  gap: 8px;
+}
+.ybt-theme-cz-radio {
+  flex: 1;
+  padding: 10px 12px;
+  border: 2px solid var(--ybt-border);
+  border-radius: var(--ybt-input-radius);
+  cursor: pointer;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ybt-text-secondary);
+  transition: all var(--ybt-transition-fast);
+  user-select: none;
+}
+.ybt-theme-cz-radio:hover {
+  border-color: var(--ybt-primary);
+  color: var(--ybt-primary);
+}
+.ybt-theme-cz-radio.active,
+.ybt-theme-cz-radio:has(input:checked) {
+  border-color: var(--ybt-primary);
+  background: var(--ybt-primary-subtle);
+  color: var(--ybt-primary);
+}
+.ybt-theme-cz-radio input {
+  display: none;
+}
+
+/* -- Accent swatches -- */
+.ybt-theme-cz-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ybt-accent-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background: var(--swatch);
+  cursor: pointer;
+  transition: all var(--ybt-transition-fast);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: relative;
+}
+.ybt-accent-swatch:hover {
+  transform: scale(1.12);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.ybt-accent-swatch.active {
+  border-color: var(--ybt-text-primary);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 3px var(--ybt-primary-subtle);
+}
+.ybt-accent-swatch.active::after {
+  content: '\2713';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* -- Preview card -- */
+.ybt-theme-cz-preview {
+  padding: 16px;
+  background: var(--ybt-surface-secondary);
+  border-radius: var(--ybt-card-radius);
+  border: 1px solid var(--ybt-border);
+}
+.ybt-cz-preview-card {
+  background: var(--ybt-surface);
+  border-radius: var(--ybt-card-radius);
+  box-shadow: var(--ybt-shadow-md);
+  overflow: hidden;
+}
+.ybt-cz-preview-header {
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--ybt-text-primary);
+  border-bottom: 1px solid var(--ybt-border);
+  background: var(--ybt-surface-hover);
+}
+.ybt-cz-preview-body {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ybt-cz-badge {
+  padding: 3px 10px;
+  background: var(--ybt-primary-subtle);
+  color: var(--ybt-primary);
+  border-radius: var(--ybt-badge-radius);
+  font-size: var(--ybt-font-sm);
+  font-weight: 500;
+}
+.ybt-cz-btn {
+  padding: 6px 14px;
+  background: var(--ybt-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--ybt-button-radius);
+  cursor: pointer;
+  font-size: var(--ybt-font-sm);
+  font-weight: 500;
+}
+.ybt-cz-btn:hover {
+  background: var(--ybt-primary-dark);
+}
+
+/* =========================================================================
+   PREMIUM TIER COMPONENTS
+   ========================================================================= */
+
+/* --- Tier badge --- */
+.ybt-tier-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: var(--ybt-badge-premium-padding);
+    border-radius: var(--ybt-badge-premium-radius);
+    font: var(--ybt-badge-premium-font);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+.ybt-tier-badge-free {
+    background: var(--ybt-tier-free-badge-bg);
+    color: var(--ybt-tier-free-badge-text);
+    border: 1px solid var(--ybt-tier-free-border);
+}
+.ybt-tier-badge-premium {
+    background: var(--ybt-tier-premium-badge-bg);
+    color: var(--ybt-tier-premium-badge-text);
+    box-shadow: 0 2px 8px var(--ybt-tier-premium-glow);
+}
+.ybt-tier-badge-enterprise {
+    background: var(--ybt-tier-enterprise-badge-bg);
+    color: var(--ybt-tier-enterprise-badge-text);
+    box-shadow: 0 2px 12px var(--ybt-tier-enterprise-glow);
+}
+
+/* --- Premium card --- */
+.ybt-premium-card {
+    background: var(--ybt-premium-card-bg);
+    border: 1px solid var(--ybt-premium-card-border);
+    border-radius: var(--ybt-radius-lg);
+    box-shadow: var(--ybt-premium-card-shadow);
+    padding: 24px;
+    transition: var(--ybt-transition);
+}
+.ybt-premium-card:hover {
+    box-shadow: 0 12px 40px rgba(245, 158, 11, 0.15);
+    transform: translateY(-2px);
+}
+
+/* --- Premium hero section --- */
+.ybt-premium-hero {
+    background: var(--ybt-premium-hero-gradient);
+    border-radius: var(--ybt-radius-xl);
+    padding: 40px 32px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+.ybt-premium-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+}
+.ybt-premium-hero h2 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    position: relative;
+}
+.ybt-premium-hero p {
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+    margin: 0;
+    position: relative;
+}
+
+/* --- Premium section wrapper --- */
+.ybt-premium-section {
+    background: var(--ybt-premium-section-bg);
+    border-radius: var(--ybt-radius-lg);
+    padding: 24px 0;
+}
+
+/* --- Tier-specific body backgrounds --- */
+body.ybt-tier-free {
+    /* Default light — no change */
+}
+body.ybt-tier-premium {
+    background-attachment: fixed;
+}
+body.ybt-tier-premium .ybt-dashboard-wrap,
+body.ybt-tier-premium .ybt-dashboard-enhanced {
+    border-top: 3px solid var(--ybt-tier-premium-border);
+}
+body.ybt-tier-enterprise .ybt-dashboard-wrap,
+body.ybt-tier-enterprise .ybt-dashboard-enhanced {
+    border-top: 4px solid var(--ybt-tier-enterprise-border);
+}
+body.ybt-tier-enterprise .ybt-dashboard-wrap {
+    border-top: 4px solid var(--ybt-tier-enterprise-border);
+}
+
+/* --- Premium navbar badge --- */
+.ybt-nav-premium-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+.ybt-nav-premium-badge.premium {
+    background: var(--ybt-tier-premium-badge-bg);
+    color: var(--ybt-tier-premium-badge-text);
+    box-shadow: 0 1px 4px var(--ybt-tier-premium-glow);
+}
+.ybt-nav-premium-badge.enterprise {
+    background: var(--ybt-tier-enterprise-badge-bg);
+    color: var(--ybt-tier-enterprise-badge-text);
+    box-shadow: 0 1px 6px var(--ybt-tier-enterprise-glow);
+}
+
+/* --- Pricing cards --- */
+.ybt-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+.ybt-pricing-card {
+    background: var(--ybt-glass-bg);
+    backdrop-filter: var(--ybt-glass-blur);
+    -webkit-backdrop-filter: var(--ybt-glass-blur);
+    border: 1px solid var(--ybt-glass-border);
+    border-radius: var(--ybt-radius-xl);
+    padding: 32px 24px;
+    text-align: center;
+    transition: var(--ybt-transition);
+    position: relative;
+}
+.ybt-pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ybt-shadow-glass-lg);
+}
+.ybt-pricing-card.featured {
+    border-color: var(--ybt-tier-premium-border);
+    box-shadow: var(--ybt-tier-premium-shadow);
+    background: var(--ybt-premium-card-bg);
+}
+.ybt-pricing-card .tier-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 24px;
+}
+.ybt-pricing-card.premium .tier-icon {
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: #fff;
+}
+.ybt-pricing-card.enterprise .tier-icon {
+    background: linear-gradient(135deg, #D4A843, #B8860B, #D4A843);
+    color: #fff;
+}
+.ybt-pricing-card .tier-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ybt-color-text);
+    margin-bottom: 4px;
+}
+.ybt-pricing-card .price {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--ybt-color-text);
+    margin: 12px 0 4px;
+}
+.ybt-pricing-card .price span {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ybt-color-text-secondary);
+}
+.ybt-pricing-card .desc {
+    font-size: 14px;
+    color: var(--ybt-color-text-secondary);
+    margin-bottom: 20px;
+}
+
+/* =========================================================================
+   USER-FACING DARK MODE
+   ========================================================================= */
+
+/* Theme toggle button */
+.ybt-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--ybt-color-border);
+    background: var(--ybt-glass-bg);
+    backdrop-filter: var(--ybt-glass-blur);
+    -webkit-backdrop-filter: var(--ybt-glass-blur);
+    cursor: pointer;
+    font-size: 18px;
+    transition: var(--ybt-transition);
+    color: var(--ybt-color-text);
+}
+.ybt-theme-toggle:hover {
+    background: var(--ybt-color-surface);
+    box-shadow: var(--ybt-shadow-md);
+}
+
+/* Dark mode — user-facing */
+body.ybt-theme-dark {
+    --ybt-color-surface: #1e293b;
+    --ybt-color-surface-hover: #334155;
+    --ybt-color-surface-active: #475569;
+    --ybt-color-text: #f1f5f9;
+    --ybt-color-text-secondary: #94a3b8;
+    --ybt-color-border: rgba(255,255,255,0.1);
+    --ybt-glass-bg: rgba(30, 41, 59, 0.85);
+    --ybt-glass-bg-heavy: rgba(30, 41, 59, 0.95);
+    --ybt-glass-border: rgba(255,255,255,0.08);
+    --ybt-glass-blur: blur(24px);
+    --ybt-shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --ybt-shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+    --ybt-shadow-glass: 0 8px 32px rgba(0,0,0,0.4);
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+/* Fix card/gradient backgrounds in dark mode */
+body.ybt-theme-dark .ybt-card,
+body.ybt-theme-dark .ybt-glass-card,
+body.ybt-theme-dark .ybt-premium-card {
+    background: var(--ybt-glass-bg) !important;
+    border-color: var(--ybt-glass-border) !important;
+}
+body.ybt-theme-dark .ybt-dashboard-stat {
+    background: var(--ybt-glass-bg);
+    border-color: var(--ybt-glass-border);
+}
+body.ybt-theme-dark .ybt-premium-banner {
+    background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.9)) !important;
+}
+body.ybt-theme-dark a {
+    color: var(--ybt-primary-light);
+}
+body.ybt-theme-dark input,
+body.ybt-theme-dark select,
+body.ybt-theme-dark textarea {
+    background: rgba(30,41,59,0.8);
+    border-color: rgba(255,255,255,0.1);
+    color: #f1f5f9;
+}
+body.ybt-theme-dark .ybt-navbar {
+    background: rgba(15,23,42,0.9) !important;
+    backdrop-filter: blur(20px);
+}

@@ -1,0 +1,658 @@
+/**
+ * YBT Packer Service - Admin Shell
+ * Collapsible right-side panel that coexists with WordPress admin chrome.
+ */
+
+/* ================================================================
+   SKIP LINK
+   ================================================================ */
+
+.ybt-shell-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 10;
+    padding: 12px 24px;
+    background: var(--ybt-primary);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 0 0 12px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.ybt-shell-skip-link:focus {
+    left: 0;
+    outline: 2px solid var(--ybt-primary-light);
+    outline-offset: 2px;
+}
+
+/* ================================================================
+   TOGGLE BUTTON (floating, bottom-right)
+   ================================================================ */
+
+.ybt-shell-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 900;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 16px;
+    color: white;
+    background: linear-gradient(135deg, var(--ybt-primary), var(--ybt-info));
+    box-shadow: 0 8px 24px rgba(13, 148, 136, 0.3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ybt-shell-toggle:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 12px 32px rgba(13, 148, 136, 0.4);
+}
+
+.ybt-shell-toggle:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.ybt-shell-toggle:focus-visible {
+    outline: 2px solid var(--ybt-primary-light);
+    outline-offset: 3px;
+}
+
+.ybt-shell-toggle.is-open i {
+    transform: rotate(90deg);
+    transition: transform 0.25s ease;
+}
+
+/* ================================================================
+   SIDEBAR (right-side, slides in)
+   ================================================================ */
+
+.ybt-shell-sidebar {
+    position: fixed;
+    right: 0;
+    top: 32px;
+    bottom: 0;
+    width: 300px;
+    z-index: 950;
+    display: flex;
+    flex-direction: column;
+    color: #E2E8F0;
+    background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.97), rgba(15, 23, 42, 0.94)),
+        radial-gradient(circle at top right, rgba(13, 148, 136, 0.28), transparent 34%);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: -8px 0 32px rgba(15, 23, 42, 0.18);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: var(--ybt-font);
+}
+
+body.ybt-shell-sidebar-open .ybt-shell-sidebar {
+    transform: translateX(0);
+}
+
+/* Scrim behind sidebar */
+.ybt-shell-mobile-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 940;
+    background: rgba(15, 23, 42, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+body.ybt-shell-sidebar-open .ybt-shell-mobile-scrim {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ================================================================
+   SIDEBAR CONTENT
+   ================================================================ */
+
+.ybt-shell-sidebar-scroll {
+    overflow: auto;
+    padding: 18px 14px;
+    flex: 1;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(94, 234, 212, 0.45) transparent;
+}
+
+.ybt-shell-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 18px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ybt-shell-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: linear-gradient(135deg, var(--ybt-primary), var(--ybt-primary-light), var(--ybt-gold));
+    box-shadow: 0 8px 24px rgba(13, 148, 136, 0.3);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.ybt-shell-logo::after {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+    transform: rotate(18deg) translateX(-80%);
+    animation: ybtShellLogoShine 4.2s ease-in-out infinite;
+}
+
+.ybt-shell-logo i {
+    position: relative;
+    z-index: 1;
+    font-size: 18px;
+}
+
+.ybt-shell-brand-text strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+}
+
+.ybt-shell-brand-text span {
+    display: block;
+    margin-top: 3px;
+    font-size: 10px;
+    color: rgba(226, 232, 240, 0.62);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* ================================================================
+   SEARCH BAR
+   ================================================================ */
+
+.ybt-shell-search-wrap {
+    padding: 12px 14px 0;
+}
+
+.ybt-shell-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.ybt-shell-search:focus-within {
+    border-color: rgba(94, 234, 212, 0.5);
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.ybt-shell-search i {
+    color: rgba(226, 232, 240, 0.42);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.ybt-shell-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+    font-family: var(--ybt-font);
+    outline: none;
+}
+
+.ybt-shell-search input::placeholder {
+    color: rgba(226, 232, 240, 0.38);
+}
+
+.ybt-shell-search kbd {
+    flex-shrink: 0;
+    padding: 2px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(226, 232, 240, 0.42);
+    font-size: 10px;
+    font-family: var(--ybt-font);
+    line-height: 1.4;
+}
+
+/* Search dropdown */
+.ybt-shell-search-dropdown {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.2s ease, opacity 0.15s ease;
+    margin-top: 0;
+}
+
+.ybt-shell-search-dropdown.is-visible {
+    max-height: 320px;
+    opacity: 1;
+    margin-top: 6px;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.92);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(94, 234, 212, 0.3) transparent;
+}
+
+.ybt-shell-search-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    color: rgba(226, 232, 240, 0.82);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.15s ease;
+    cursor: pointer;
+}
+
+.ybt-shell-search-result:last-child {
+    border-bottom: 0;
+}
+
+.ybt-shell-search-result:hover,
+.ybt-shell-search-result.is-focused {
+    background: rgba(13, 148, 136, 0.18);
+    color: white;
+}
+
+.ybt-shell-search-result-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ybt-shell-search-result-tn {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ybt-shell-search-result-meta {
+    font-size: 11px;
+    color: rgba(226, 232, 240, 0.48);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ybt-shell-search-result > i {
+    color: rgba(226, 232, 240, 0.28);
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.ybt-shell-search-result:hover > i,
+.ybt-shell-search-result.is-focused > i {
+    color: var(--ybt-primary-light);
+}
+
+/* Recent searches header */
+.ybt-shell-search-recent-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ybt-shell-search-recent-header span {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(226, 232, 240, 0.42);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.ybt-shell-search-recent .ybt-shell-search-result-info {
+    opacity: 0.85;
+}
+
+.ybt-shell-search-recent:hover .ybt-shell-search-result-info {
+    opacity: 1;
+}
+
+/* ================================================================
+   NAV GROUPS & LINKS
+   ================================================================ */
+
+.ybt-shell-nav-section {
+    margin: 16px 10px 8px;
+    color: rgba(226, 232, 240, 0.42);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.ybt-shell-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 44px;
+    padding: 8px 12px;
+    margin: 2px 0;
+    color: rgba(226, 232, 240, 0.82);
+    text-decoration: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.ybt-shell-nav-link::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: linear-gradient(135deg, rgba(13, 148, 136, 0.92), rgba(20, 184, 166, 0.78));
+    border-radius: 12px;
+    transition: width 0.2s ease;
+    z-index: 0;
+}
+
+.ybt-shell-nav-link:hover::before,
+.ybt-shell-nav-link.is-active::before {
+    width: 100%;
+}
+
+.ybt-shell-nav-link:hover,
+.ybt-shell-nav-link.is-active {
+    color: white;
+    transform: translateX(2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.ybt-shell-nav-link:focus-visible {
+    outline: 2px solid var(--ybt-primary-light);
+    outline-offset: -2px;
+    border-radius: 12px;
+}
+
+.ybt-shell-nav-icon,
+.ybt-shell-nav-copy,
+.ybt-shell-nav-chevron {
+    position: relative;
+    z-index: 1;
+}
+
+.ybt-shell-nav-icon {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--ybt-primary-light);
+    font-size: 13px;
+}
+
+.ybt-shell-nav-link.is-active .ybt-shell-nav-icon {
+    background: rgba(255, 255, 255, 0.16);
+    color: white;
+}
+
+.ybt-shell-nav-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+    min-width: 0;
+}
+
+.ybt-shell-nav-copy span {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ybt-shell-nav-copy small {
+    color: rgba(226, 232, 240, 0.46);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.ybt-shell-nav-chevron {
+    color: rgba(226, 232, 240, 0.24);
+    font-size: 10px;
+}
+
+/* ================================================================
+   SIDEBAR FOOTER & VERSION
+   ================================================================ */
+
+.ybt-shell-sidebar-footer {
+    padding: 12px 18px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ybt-shell-version {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    color: rgba(226, 232, 240, 0.58);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ================================================================
+   LIVE PANEL
+   ================================================================ */
+
+.ybt-shell-live-panel {
+    margin: 16px 18px 0;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ybt-shell-live-panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: rgba(226, 232, 240, 0.78);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.ybt-shell-live-panel-title span:last-child {
+    color: rgba(94, 234, 212, 0.85);
+}
+
+.ybt-shell-activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ybt-shell-activity-item {
+    display: grid;
+    grid-template-columns: 8px 1fr;
+    gap: 9px;
+    align-items: start;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ybt-shell-activity-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.ybt-shell-activity-dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--ybt-primary-light);
+    box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.10);
+}
+
+.ybt-shell-activity-item strong,
+.ybt-shell-activity-item small {
+    display: block;
+}
+
+.ybt-shell-activity-item strong {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 12px;
+}
+
+.ybt-shell-activity-item small {
+    margin-top: 2px;
+    color: rgba(226, 232, 240, 0.48);
+    font-size: 10px;
+}
+
+/* ================================================================
+   BREADCRUMB TITLE (optional topbar replacement)
+   ================================================================ */
+
+.ybt-shell-title {
+    display: none; /* Hidden by default — shown only if shell provides its own topbar */
+}
+
+.ybt-shell-title-sep {
+    color: var(--ybt-text-muted);
+    opacity: 0.35;
+    font-size: 8px;
+    margin: 0 6px;
+}
+
+/* ================================================================
+   ANIMATIONS
+   ================================================================ */
+
+@keyframes ybtShellLogoShine {
+    0%, 58% { transform: rotate(18deg) translateX(-90%); }
+    72%, 100% { transform: rotate(18deg) translateX(90%); }
+}
+
+@keyframes ybtShellPulse {
+    70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+
+@media (max-width: 782px) {
+    .ybt-shell-sidebar {
+        width: 280px;
+        top: 32px;
+    }
+
+    .ybt-shell-toggle {
+        bottom: 16px;
+        right: 16px;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 18px;
+    }
+}
+
+/* On mobile, WP admin bar is hidden, so sidebar can fill top */
+@media (max-width: 600px) {
+    .ybt-shell-sidebar {
+        top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .ybt-shell-sidebar {
+        width: 100%;
+    }
+
+    .ybt-shell-brand-text span {
+        display: none;
+    }
+}
+
+/* ================================================================
+   CARD ANIMATION (kept from original for content enhancement)
+   ================================================================ */
+
+.ybt-shell-animate-ready {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.ybt-shell-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================================================================
+   REDUCED MOTION
+   ================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .ybt-shell-sidebar,
+    .ybt-shell-mobile-scrim,
+    .ybt-shell-toggle,
+    .ybt-shell-nav-link,
+    .ybt-shell-animate-ready {
+        transition: none !important;
+    }
+
+    .ybt-shell-logo::after {
+        animation: none !important;
+    }
+}

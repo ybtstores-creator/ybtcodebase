@@ -1,0 +1,433 @@
+/**
+ * YBT Brand Utilities
+ * ==================
+ * Replaces all Bootstrap blue (#0d6efd) defaults with YBT brand colors:
+ *   - Primary:  #10b981 (green)
+ *   - Hover:    #059669 (darker green)
+ *   - Accent:   #d4af37 (gold)
+ *
+ * This file loads AFTER Bootstrap, so its rules take precedence.
+ * Any new page using Bootstrap components will automatically get brand colors.
+ *
+ * Dependencies: ybt-tokens.css (for CSS custom properties)
+ */
+
+/* ================================================================
+   COLOR OVERRIDES
+   ================================================================ */
+
+/* Bootstrap primary → brand green */
+.text-primary {
+    color: var(--ybt-green, #10b981) !important;
+}
+
+.bg-primary {
+    background-color: var(--ybt-green, #10b981) !important;
+}
+
+/* Bootstrap info → brand green */
+.text-info {
+    color: var(--ybt-green-hover, #059669) !important;
+}
+
+.bg-info {
+    background-color: var(--ybt-green-hover, #059669) !important;
+}
+
+/* ================================================================
+   BUTTON OVERRIDES
+   ================================================================ */
+
+/* Primary button */
+.btn-primary {
+    background: linear-gradient(135deg, var(--ybt-green, #10b981), var(--ybt-green-hover, #059669)) !important;
+    border-color: var(--ybt-green, #10b981) !important;
+    color: white !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: linear-gradient(135deg, var(--ybt-green-hover, #059669), var(--ybt-green-dark, #047857)) !important;
+    border-color: var(--ybt-green-hover, #059669) !important;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Secondary button */
+.btn-secondary {
+    background-color: var(--ybt-green, #10b981) !important;
+    border-color: var(--ybt-green, #10b981) !important;
+    color: white !important;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+    background-color: var(--ybt-green-hover, #059669) !important;
+    border-color: var(--ybt-green-hover, #059669) !important;
+    color: white !important;
+}
+
+/* Outline primary */
+.btn-outline-primary {
+    color: var(--ybt-green, #10b981) !important;
+    border-color: var(--ybt-green, #10b981) !important;
+    background: transparent !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: var(--ybt-green, #10b981) !important;
+    color: white !important;
+    border-color: var(--ybt-green, #10b981) !important;
+}
+
+/* Outline secondary */
+.btn-outline-secondary {
+    color: var(--ybt-green, #10b981) !important;
+    border-color: var(--ybt-green, #10b981) !important;
+    background: transparent !important;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+    background-color: var(--ybt-green, #10b981) !important;
+    color: white !important;
+    border-color: var(--ybt-green, #10b981) !important;
+}
+
+/* Info button */
+.btn-info {
+    background-color: var(--ybt-green, #10b981) !important;
+    border-color: var(--ybt-green, #10b981) !important;
+    color: white !important;
+}
+
+.btn-info:hover,
+.btn-info:focus {
+    background-color: var(--ybt-green-hover, #059669) !important;
+    border-color: var(--ybt-green-hover, #059669) !important;
+    color: white !important;
+}
+
+/* ================================================================
+   BADGE OVERRIDES
+   ================================================================ */
+
+.badge-primary {
+    background-color: var(--ybt-green, #10b981) !important;
+    color: white !important;
+}
+
+.badge-info {
+    background-color: var(--ybt-green-hover, #059669) !important;
+    color: white !important;
+}
+
+/* ================================================================
+   ALERT OVERRIDES
+   ================================================================ */
+
+.alert-info {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    border-color: var(--ybt-green, #10b981) !important;
+    color: var(--ybt-green, #10b981) !important;
+}
+
+/* ================================================================
+   NAVIGATION OVERRIDES
+   ================================================================ */
+
+/* Active nav pills */
+.nav-pills .nav-link.active,
+.nav-pills .nav-link.show {
+    background: linear-gradient(135deg, var(--ybt-green, #10b981), var(--ybt-green-hover, #059669)) !important;
+    color: white !important;
+    border-color: var(--ybt-green, #10b981) !important;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3) !important;
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+    background: rgba(16, 185, 129, 0.1) !important;
+    color: var(--ybt-green, #10b981) !important;
+}
+
+/* Tabs */
+.nav-tabs .nav-link.active {
+    background: var(--ybt-green) !important;
+    color: white !important;
+    border-color: var(--ybt-green) var(--ybt-green) var(--ybt-gold) !important;
+}
+
+.nav-tabs .nav-link {
+    color: var(--ybt-green) !important;
+    font-weight: 600;
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: var(--ybt-gold) !important;
+    color: var(--ybt-gold) !important;
+}
+
+/* ================================================================
+   INPUT GROUP OVERRIDES
+   ================================================================ */
+
+.input-group-text {
+    background: linear-gradient(135deg, var(--ybt-green, #10b981), var(--ybt-green-hover, #059669)) !important;
+    color: white !important;
+    border: none !important;
+    font-size: 1rem;
+}
+
+.input-group .form-control {
+    border-color: var(--ybt-green-light, #d1fae5) !important;
+}
+
+.input-group .form-control:focus {
+    border-color: var(--ybt-gold, #d4af37) !important;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2) !important;
+}
+
+/* ================================================================
+   FORM OVERRIDES
+   ================================================================ */
+
+.form-label {
+    color: var(--text-main, #1f2937);
+    font-weight: 600;
+}
+
+.form-check-input:checked {
+    background-color: var(--ybt-green) !important;
+    border-color: var(--ybt-green) !important;
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3) !important;
+    border-color: var(--ybt-gold) !important;
+}
+
+/* ================================================================
+   BRAND-SPECIFIC UTILITY CLASSES
+   ================================================================ */
+
+/* Text colors */
+.text-brand-green { color: var(--ybt-green, #10b981) !important; }
+.text-brand-gold { color: var(--ybt-gold, #d4af37) !important; }
+
+/* Links */
+.link-brand {
+    color: var(--ybt-green, #10b981) !important;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.link-brand:hover {
+    color: var(--ybt-gold, #d4af37) !important;
+}
+
+/* Brand buttons */
+.btn-brand-primary {
+    background: linear-gradient(135deg, var(--ybt-green, #10b981), var(--ybt-green-hover, #059669)) !important;
+    color: white !important;
+    border: none !important;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-brand-primary:hover {
+    background: linear-gradient(135deg, var(--ybt-green-hover, #059669), var(--ybt-green-dark, #047857)) !important;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+}
+
+.btn-brand-success {
+    background: linear-gradient(135deg, var(--ybt-gold, #d4af37), var(--ybt-gold-hover, #b8942e)) !important;
+    color: white !important;
+    border: none !important;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-brand-success:hover {
+    background: linear-gradient(135deg, var(--ybt-gold-hover, #b8942e), var(--ybt-gold-dark, #9a7d1a)) !important;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3) !important;
+}
+
+/* Alert variant */
+.alert-brand-info {
+    background: rgba(16, 185, 129, 0.08) !important;
+    border: 1px solid var(--ybt-green, #10b981) !important;
+    color: var(--ybt-green, #10b981) !important;
+    border-radius: 10px;
+}
+
+/* ================================================================
+   PROGRESS BAR
+   ================================================================ */
+
+.progress {
+    background: var(--ybt-green-light) !important;
+    border-radius: 50px;
+}
+
+.progress-bar {
+    background: linear-gradient(135deg, var(--ybt-green), var(--ybt-green-hover)) !important;
+}
+
+/* ================================================================
+   SPINNER
+   ================================================================ */
+
+.spinner-border {
+    color: var(--ybt-green) !important;
+}
+
+/* ================================================================
+   DROPDOWN
+   ================================================================ */
+
+.dropdown-item:active {
+    background-color: var(--ybt-green) !important;
+    color: white !important;
+}
+
+/* ================================================================
+   MODAL
+   ================================================================ */
+
+.modal-header {
+    background: linear-gradient(135deg, var(--ybt-green), var(--ybt-green-hover));
+    color: white;
+    border-bottom: 3px solid var(--ybt-gold);
+}
+
+.modal-footer .btn-primary {
+    background: var(--ybt-green) !important;
+    border-color: var(--ybt-green) !important;
+}
+
+.modal-footer .btn-secondary {
+    background: var(--ybt-gold) !important;
+    border-color: var(--ybt-gold) !important;
+    color: #1a1a1a !important;
+}
+
+/* ================================================================
+   MISSING BOOTSTRAP COMPONENTS
+   ================================================================ */
+
+/* Pagination */
+.page-link {
+    color: var(--ybt-green, #10b981) !important;
+}
+
+.page-link:hover {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    color: var(--ybt-green-hover, #059669) !important;
+}
+
+.page-item.active .page-link {
+    background-color: var(--ybt-green, #10b981) !important;
+    border-color: var(--ybt-green, #10b981) !important;
+    color: white !important;
+}
+
+/* List group */
+.list-group-item.active {
+    background-color: var(--ybt-green, #10b981) !important;
+    border-color: var(--ybt-green, #10b981) !important;
+    color: white !important;
+}
+
+.list-group-item-action:hover {
+    color: var(--ybt-green, #10b981) !important;
+    background-color: rgba(16, 185, 129, 0.05) !important;
+}
+
+/* Close button */
+.btn-close {
+    filter: invert(30%) sepia(90%) saturate(1200%) hue-rotate(120deg) brightness(90%);
+}
+
+/* ================================================================
+   DARK MODE OVERRIDES
+   ================================================================ */
+
+@media (prefers-color-scheme: dark) {
+    html:not(.light) .text-primary { color: #34d399 !important; }
+    html:not(.light) .bg-primary { background-color: #059669 !important; }
+    html:not(.light) .text-info { color: #34d399 !important; }
+    html:not(.light) .bg-info { background-color: #065f46 !important; }
+    html:not(.light) .form-label { color: #e5e7eb !important; }
+    html:not(.light) .page-link { color: #34d399 !important; }
+    html:not(.light) .page-link:hover { background-color: rgba(52, 211, 153, 0.1) !important; }
+    html:not(.light) .list-group-item { background-color: #1f2937; color: #e5e7eb; border-color: #374151; }
+    html:not(.light) .list-group-item.active { background-color: #059669 !important; }
+}
+
+html.dark .text-primary { color: #34d399 !important; }
+html.dark .bg-primary { background-color: #059669 !important; }
+html.dark .text-info { color: #34d399 !important; }
+html.dark .bg-info { background-color: #065f46 !important; }
+html.dark .form-label { color: #e5e7eb !important; }
+html.dark .page-link { color: #34d399 !important; }
+html.dark .page-link:hover { background-color: rgba(52, 211, 153, 0.1) !important; }
+html.dark .list-group-item { background-color: #1f2937; color: #e5e7eb; border-color: #374151; }
+html.dark .list-group-item.active { background-color: #059669 !important; }
+
+/* --- Full dark mode for all branded components --- */
+
+/* Buttons */
+@media (prefers-color-scheme: dark) {
+    html:not(.light) .btn-primary { background: linear-gradient(135deg, #059669, #047857) !important; border-color: #059669 !important; }
+    html:not(.light) .btn-secondary, html:not(.light) .btn-info { background-color: #059669 !important; border-color: #059669 !important; }
+    html:not(.light) .btn-outline-primary, html:not(.light) .btn-outline-secondary { color: #34d399 !important; border-color: #34d399 !important; }
+    html:not(.light) .btn-outline-primary:hover, html:not(.light) .btn-outline-primary:focus,
+    html:not(.light) .btn-outline-secondary:hover, html:not(.light) .btn-outline-secondary:focus { background-color: #059669 !important; color: white !important; }
+    html:not(.light) .badge-primary { background-color: #059669 !important; }
+    html:not(.light) .badge-info { background-color: #065f46 !important; }
+    html:not(.light) .alert-info { background-color: rgba(52, 211, 153, 0.1) !important; border-color: #34d399 !important; color: #34d399 !important; }
+    html:not(.light) .nav-pills .nav-link.active, html:not(.light) .nav-pills .nav-link.show { background: linear-gradient(135deg, #059669, #047857) !important; color: white !important; }
+    html:not(.light) .nav-pills .nav-link:hover:not(.active) { background: rgba(52, 211, 153, 0.1) !important; color: #34d399 !important; }
+    html:not(.light) .nav-tabs .nav-link.active { background: #059669 !important; color: white !important; }
+    html:not(.light) .nav-tabs .nav-link { color: #34d399 !important; }
+    html:not(.light) .nav-tabs .nav-link:hover { color: #fbbf24 !important; }
+    html:not(.light) .input-group-text { background: linear-gradient(135deg, #059669, #047857) !important; }
+    html:not(.light) .input-group .form-control { background: #374151 !important; border-color: #4b5563 !important; color: #e5e7eb !important; }
+    html:not(.light) .modal-header { background: linear-gradient(135deg, #059669, #047857); }
+    html:not(.light) .progress-bar { background: linear-gradient(135deg, #059669, #047857) !important; }
+    html:not(.light) .dropdown-item:active { background-color: #059669 !important; }
+    html:not(.light) .link-brand { color: #34d399 !important; }
+    html:not(.light) .link-brand:hover { color: #fbbf24 !important; }
+    html:not(.light) .text-brand-green { color: #34d399 !important; }
+    html:not(.light) .text-brand-gold { color: #fbbf24 !important; }
+}
+
+/* Manual dark toggle (.dark class) */
+html.dark .btn-primary { background: linear-gradient(135deg, #059669, #047857) !important; border-color: #059669 !important; }
+html.dark .btn-secondary, html.dark .btn-info { background-color: #059669 !important; border-color: #059669 !important; }
+html.dark .btn-outline-primary, html.dark .btn-outline-secondary { color: #34d399 !important; border-color: #34d399 !important; }
+html.dark .btn-outline-primary:hover, html.dark .btn-outline-primary:focus,
+html.dark .btn-outline-secondary:hover, html.dark .btn-outline-secondary:focus { background-color: #059669 !important; color: white !important; }
+html.dark .badge-primary { background-color: #059669 !important; }
+html.dark .badge-info { background-color: #065f46 !important; }
+html.dark .alert-info { background-color: rgba(52, 211, 153, 0.1) !important; border-color: #34d399 !important; color: #34d399 !important; }
+html.dark .nav-pills .nav-link.active, html.dark .nav-pills .nav-link.show { background: linear-gradient(135deg, #059669, #047857) !important; color: white !important; }
+html.dark .nav-pills .nav-link:hover:not(.active) { background: rgba(52, 211, 153, 0.1) !important; color: #34d399 !important; }
+html.dark .nav-tabs .nav-link.active { background: #059669 !important; color: white !important; }
+html.dark .nav-tabs .nav-link { color: #34d399 !important; }
+html.dark .nav-tabs .nav-link:hover { color: #fbbf24 !important; }
+html.dark .input-group-text { background: linear-gradient(135deg, #059669, #047857) !important; }
+html.dark .input-group .form-control { background: #374151 !important; border-color: #4b5563 !important; color: #e5e7eb !important; }
+html.dark .modal-header { background: linear-gradient(135deg, #059669, #047857); }
+html.dark .progress-bar { background: linear-gradient(135deg, #059669, #047857) !important; }
+html.dark .dropdown-item:active { background-color: #059669 !important; }
+html.dark .link-brand { color: #34d399 !important; }
+html.dark .link-brand:hover { color: #fbbf24 !important; }
+html.dark .text-brand-green { color: #34d399 !important; }
+html.dark .text-brand-gold { color: #fbbf24 !important; }

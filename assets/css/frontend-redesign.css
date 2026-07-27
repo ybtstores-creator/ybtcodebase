@@ -1,0 +1,1405 @@
+/**
+ * YBT Packer Service — Frontend Redesign
+ * ========================================
+ * A distinctive redesign grounded in the logistics/cargo subject.
+ *
+ * Typography: Plus Jakarta Sans (display) + Inter (body) + JetBrains Mono (tracking numbers)
+ * Palette: Deep Teal + Antique Gold with refined neutrals
+ * Signature: Parcel Pipeline — a connected-node progress indicator
+ * Layout: More whitespace, larger type, asymmetric hero, restrained glass
+ *
+ * @version 2.0
+ */
+
+/* Google Fonts loaded via wp_enqueue in ybt-packer-service.php — no @import here */
+
+/* ================================================================
+   OVERRIDE TOKENS
+   ================================================================ */
+:root {
+    /* Typography */
+    --ybt-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ybt-font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+    /* Refined palette */
+    --redesign-teal: #0B7A70;
+    --redesign-teal-deep: #064E3B;
+    --redesign-teal-light: #5EEAD4;
+    --redesign-gold: #D4A843;
+    --redesign-gold-light: #FEF3C7;
+    --redesign-navy: #0F172A;
+    --redesign-slate: #334155;
+    --redesign-mist: #E2E8F0;
+    --redesign-cloud: #F8FAFC;
+    --redesign-white: #FFFFFF;
+
+    /* Status (refined) */
+    --status-awaiting: #F59E0B;
+    --status-warehouse: #10B981;
+    --status-packing: #3B82F6;
+    --status-shipped: #8B5CF6;
+
+    /* Spacing scale */
+    --r-space-xs: 4px;
+    --r-space-sm: 8px;
+    --r-space-md: 16px;
+    --r-space-lg: 24px;
+    --r-space-xl: 32px;
+    --r-space-2xl: 48px;
+    --r-space-3xl: 64px;
+    --r-space-4xl: 96px;
+
+    /* Shadows (refined, less aggressive) */
+    --r-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+    --r-shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --r-shadow-lg: 0 8px 32px rgba(15, 23, 42, 0.08);
+    --r-shadow-xl: 0 16px 48px rgba(15, 23, 42, 0.10);
+    --r-shadow-teal: 0 8px 32px rgba(11, 122, 112, 0.12);
+    --r-shadow-gold: 0 8px 32px rgba(212, 168, 67, 0.12);
+
+    /* Radius */
+    --r-radius-sm: 8px;
+    --r-radius-md: 12px;
+    --r-radius-lg: 16px;
+    --r-radius-xl: 20px;
+    --r-radius-2xl: 24px;
+    --r-radius-full: 9999px;
+}
+
+/* ================================================================
+   BASE RESETS — Clean slate for all user-facing pages
+   ================================================================ */
+
+.ybt-dashboard-enhanced,
+.ybt-dashboard-wrapper,
+.ybt-login-wrapper,
+.ybt-reset-page-container,
+.ybt-anon-wrapper {
+    font-family: var(--ybt-font) !important;
+    background: var(--redesign-cloud) !important;
+    color: var(--redesign-navy) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove WordPress admin bar completely */
+#wpadminbar,
+body.admin-bar #wpadminbar {
+    display: none !important;
+}
+body.admin-bar {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+html {
+    margin-top: 0 !important;
+}
+
+/* ================================================================
+   TYPOGRAPHY — Plus Jakarta Sans for display
+   ================================================================ */
+
+.ybt-dashboard-enhanced h1,
+.ybt-dashboard-enhanced h2,
+.ybt-dashboard-enhanced h3,
+.ybt-dashboard-wrapper h1,
+.ybt-dashboard-wrapper h2,
+.ybt-dashboard-wrapper h3,
+.ybt-login-wrapper h1,
+.ybt-login-wrapper h2,
+.ybt-anon-wrapper h1,
+.ybt-anon-wrapper h2,
+.ybt-reset-page-container h1,
+.ybt-reset-page-container h2 {
+    font-family: var(--ybt-font-display) !important;
+    letter-spacing: -0.02em;
+}
+
+.ybt-dashboard-enhanced h1,
+.ybt-dashboard-wrapper h1 {
+    font-weight: 800 !important;
+    color: var(--redesign-navy) !important;
+    line-height: 1.1;
+}
+
+.ybt-dashboard-enhanced h2,
+.ybt-dashboard-wrapper h2 {
+    font-weight: 700 !important;
+    color: var(--redesign-navy) !important;
+    font-size: 1.75rem !important;
+    line-height: 1.2;
+}
+
+.ybt-dashboard-enhanced h5,
+.ybt-dashboard-wrapper h5 {
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 700 !important;
+    color: var(--redesign-navy) !important;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+}
+
+/* Tracking numbers — monospace */
+.tracking-number,
+.fw-bold.text-dark.fs-5,
+.ybt-tracking-number {
+    font-family: var(--ybt-font-mono) !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 0.02em;
+    color: var(--redesign-navy) !important;
+}
+
+/* ================================================================
+   GLASS CARDS — Refined, less frosted
+   ================================================================ */
+
+.glass-card {
+    background: var(--redesign-white) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border-radius: var(--r-radius-lg) !important;
+    box-shadow: var(--r-shadow-sm) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: box-shadow 0.3s ease, transform 0.3s ease !important;
+}
+
+.glass-card:hover {
+    box-shadow: var(--r-shadow-md) !important;
+}
+
+.ybt-glass-card {
+    background: var(--redesign-white) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border-radius: var(--r-radius-lg) !important;
+    box-shadow: var(--r-shadow-sm) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: var(--r-space-lg) !important;
+    transition: box-shadow 0.3s ease, transform 0.3s ease !important;
+}
+
+.ybt-glass-card:hover {
+    box-shadow: var(--r-shadow-md) !important;
+}
+
+/* ================================================================
+   HERO SECTION (user-home.php)
+   ================================================================ */
+
+.ybt-dashboard-enhanced .container > .row.justify-content-center:first-child .glass-card {
+    background: var(--redesign-white) !important;
+    border: none !important;
+    border-radius: var(--r-radius-2xl) !important;
+    box-shadow: var(--r-shadow-lg) !important;
+    overflow: hidden;
+    position: relative;
+}
+
+.ybt-dashboard-enhanced .container > .row.justify-content-center:first-child .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--redesign-teal), var(--redesign-gold));
+}
+
+/* ================================================================
+   BUTTONS — Refined, deliberate
+   ================================================================ */
+
+.ybt-dashboard-enhanced .btn-primary,
+.ybt-dashboard-wrapper .btn-primary,
+.ybt-btn-primary {
+    background: var(--redesign-teal) !important;
+    border-color: var(--redesign-teal) !important;
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 600 !important;
+    border-radius: var(--r-radius-sm) !important;
+    letter-spacing: -0.01em;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 1px 3px rgba(11, 122, 112, 0.15) !important;
+}
+
+.ybt-dashboard-enhanced .btn-primary:hover,
+.ybt-dashboard-wrapper .btn-primary:hover,
+.ybt-btn-primary:hover {
+    background: var(--redesign-teal-deep) !important;
+    border-color: var(--redesign-teal-deep) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(11, 122, 112, 0.25) !important;
+}
+
+.ybt-dashboard-enhanced .btn-outline-primary,
+.ybt-dashboard-wrapper .btn-outline-primary {
+    border-color: var(--redesign-teal) !important;
+    color: var(--redesign-teal) !important;
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 600 !important;
+    border-radius: var(--r-radius-sm) !important;
+    transition: all 0.2s ease !important;
+}
+
+.ybt-dashboard-enhanced .btn-outline-primary:hover,
+.ybt-dashboard-wrapper .btn-outline-primary:hover {
+    background: var(--redesign-teal) !important;
+    color: white !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(11, 122, 112, 0.2) !important;
+}
+
+.btn-success,
+.ybt-update-btn {
+    background: var(--redesign-teal) !important;
+    border-color: var(--redesign-teal) !important;
+    border-radius: var(--r-radius-sm) !important;
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 600 !important;
+}
+
+/* Gold accent buttons */
+.ybt-btn-gold-modern,
+.btn-warning {
+    background: var(--redesign-gold) !important;
+    border-color: var(--redesign-gold) !important;
+    color: var(--redesign-navy) !important;
+}
+
+/* Rounded pill buttons for CTAs */
+.btn-lg.rounded-pill,
+.ybt-dashboard-enhanced .btn.rounded-pill {
+    border-radius: var(--r-radius-full) !important;
+}
+
+/* ================================================================
+   INPUTS — Clean, focused
+   ================================================================ */
+
+.ybt-dashboard-enhanced .form-control,
+.ybt-dashboard-wrapper .form-control,
+.ybt-login-wrapper .form-control,
+.ybt-reset-page-container .form-control {
+    border-radius: var(--r-radius-sm) !important;
+    border-color: var(--redesign-mist) !important;
+    padding: 10px 14px !important;
+    font-size: 0.9rem !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.ybt-dashboard-enhanced .form-control:focus,
+.ybt-dashboard-wrapper .form-control:focus,
+.ybt-login-wrapper .form-control:focus,
+.ybt-reset-page-container .form-control:focus {
+    border-color: var(--redesign-teal) !important;
+    box-shadow: 0 0 0 3px rgba(11, 122, 112, 0.1) !important;
+}
+
+/* ================================================================
+   STAT CARDS — Dashboard stats grid
+   ================================================================ */
+
+.ybt-stats-grid-modern {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) !important;
+    gap: var(--r-space-md) !important;
+    margin-bottom: var(--r-space-2xl) !important;
+}
+
+.ybt-stat-card-modern {
+    background: var(--redesign-white) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border-radius: var(--r-radius-lg) !important;
+    padding: var(--r-space-lg) !important;
+    text-align: center !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: var(--r-shadow-sm) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.ybt-stat-card-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--redesign-teal);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.ybt-stat-card-modern:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--r-shadow-md) !important;
+}
+
+.ybt-stat-card-modern:hover::before {
+    opacity: 1;
+}
+
+.ybt-stat-icon-modern {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: var(--r-radius-md) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto var(--r-space-sm) !important;
+    font-size: 1rem !important;
+}
+
+.ybt-stat-icon-modern.all {
+    background: rgba(11, 122, 112, 0.1) !important;
+    color: var(--redesign-teal) !important;
+}
+.ybt-stat-icon-modern.pending {
+    background: rgba(245, 158, 11, 0.1) !important;
+    color: var(--status-awaiting) !important;
+}
+.ybt-stat-icon-modern.received {
+    background: rgba(16, 185, 129, 0.1) !important;
+    color: var(--status-warehouse) !important;
+}
+.ybt-stat-icon-modern.packing {
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: var(--status-packing) !important;
+}
+.ybt-stat-icon-modern.packed {
+    background: rgba(139, 92, 246, 0.1) !important;
+    color: var(--status-shipped) !important;
+}
+.ybt-stat-icon-modern.completed {
+    background: rgba(16, 185, 129, 0.1) !important;
+    color: var(--status-warehouse) !important;
+}
+
+.ybt-stat-value-modern {
+    font-family: var(--ybt-font-display) !important;
+    font-size: 2rem !important;
+    font-weight: 800 !important;
+    color: var(--redesign-navy) !important;
+    line-height: 1 !important;
+    margin-bottom: 4px !important;
+}
+
+.ybt-stat-label-modern {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    color: #64748B !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+}
+
+/* ================================================================
+   TABLES — Clean, modern
+   ================================================================ */
+
+.ybt-dashboard-enhanced .table,
+.ybt-dashboard-wrapper .table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.ybt-dashboard-enhanced .table thead th,
+.ybt-dashboard-wrapper .table thead th {
+    background: var(--redesign-cloud) !important;
+    color: #64748B !important;
+    font-family: var(--ybt-font-display) !important;
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    padding: 12px 16px !important;
+    border-bottom: 2px solid var(--redesign-mist) !important;
+}
+
+.ybt-dashboard-enhanced .table tbody td,
+.ybt-dashboard-wrapper .table tbody td {
+    padding: 14px 16px !important;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.6) !important;
+    color: var(--redesign-navy) !important;
+    font-size: 0.9rem !important;
+    vertical-align: middle !important;
+}
+
+.ybt-dashboard-enhanced .table tbody tr:hover,
+.ybt-dashboard-wrapper .table tbody tr:hover {
+    background: rgba(11, 122, 112, 0.02) !important;
+}
+
+.ybt-dashboard-enhanced .table tbody tr:last-child td,
+.ybt-dashboard-wrapper .table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* ================================================================
+   BADGES — Status indicators
+   ================================================================ */
+
+.ybt-dashboard-enhanced .badge,
+.ybt-dashboard-wrapper .badge {
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    border-radius: var(--r-radius-full) !important;
+    padding: 4px 12px !important;
+    font-size: 0.72rem !important;
+}
+
+/* Status-specific badges */
+.badge.bg-secondary {
+    background: #F1F5F9 !important;
+    color: #475569 !important;
+    border: 1px solid #E2E8F0 !important;
+}
+.badge.bg-warning {
+    background: #FFFBEB !important;
+    color: #92400E !important;
+    border: 1px solid #FDE68A !important;
+}
+.badge.bg-primary {
+    background: rgba(11, 122, 112, 0.1) !important;
+    color: var(--redesign-teal) !important;
+    border: 1px solid rgba(11, 122, 112, 0.2) !important;
+}
+.badge.bg-info {
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: #1D4ED8 !important;
+    border: 1px solid rgba(59, 130, 246, 0.2) !important;
+}
+.badge.bg-success {
+    background: rgba(16, 185, 129, 0.1) !important;
+    color: #065F46 !important;
+    border: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+
+/* ================================================================
+   PARCEL PIPELINE — Signature element
+   ================================================================ */
+
+.journey-container {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    position: relative !important;
+    padding: var(--r-space-lg) 0 !important;
+}
+
+.journey-container::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: var(--redesign-mist);
+    border-radius: 2px;
+    z-index: 0;
+}
+
+.journey-step {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    flex: 1 !important;
+    position: relative;
+    z-index: 1;
+}
+
+.journey-blob {
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--redesign-white) !important;
+    border: 3px solid var(--redesign-mist) !important;
+    font-size: 1.1rem !important;
+    color: #94A3B8 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative;
+}
+
+.journey-step.active .journey-blob {
+    border-color: var(--redesign-teal) !important;
+    color: var(--redesign-teal) !important;
+    background: rgba(11, 122, 112, 0.05) !important;
+    box-shadow: 0 0 0 6px rgba(11, 122, 112, 0.08) !important;
+}
+
+.journey-step-label {
+    margin-top: var(--r-space-sm) !important;
+    font-family: var(--ybt-font-display) !important;
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: #94A3B8 !important;
+    transition: color 0.2s ease !important;
+}
+
+.journey-step.active .journey-step-label {
+    color: var(--redesign-teal) !important;
+}
+
+.journey-count-badge {
+    position: absolute !important;
+    top: -6px !important;
+    right: -6px !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    background: var(--redesign-teal) !important;
+    color: white !important;
+    font-size: 0.65rem !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 6px rgba(11, 122, 112, 0.3) !important;
+}
+
+/* ================================================================
+   WAREHOUSE & PAYMENT CARDS
+   ================================================================ */
+
+.ybt-warehouse-card-modern,
+.ybt-payment-card-modern {
+    background: var(--redesign-white) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border-radius: var(--r-radius-lg) !important;
+    padding: var(--r-space-lg) !important;
+    box-shadow: var(--r-shadow-sm) !important;
+    transition: box-shadow 0.3s ease !important;
+}
+
+.ybt-warehouse-card-modern:hover,
+.ybt-payment-card-modern:hover {
+    box-shadow: var(--r-shadow-md) !important;
+}
+
+.ybt-warehouse-title-modern {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: var(--r-space-lg) !important;
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    color: var(--redesign-navy) !important;
+}
+
+.ybt-address-copy-card-modern {
+    background: rgba(11, 122, 112, 0.03) !important;
+    border: 1.5px dashed rgba(11, 122, 112, 0.2) !important;
+    border-radius: var(--r-radius-md) !important;
+    padding: var(--r-space-md) !important;
+    cursor: pointer !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.ybt-address-copy-card-modern:hover {
+    border-color: var(--redesign-teal) !important;
+    border-style: solid !important;
+    background: var(--redesign-white) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--r-shadow-teal) !important;
+}
+
+.ybt-warehouse-address-modern {
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+    color: var(--redesign-slate) !important;
+}
+
+.ybt-payment-detail-modern {
+    margin-bottom: var(--r-space-sm) !important;
+}
+
+.ybt-payment-label-modern {
+    display: block !important;
+    font-size: 0.7rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: #94A3B8 !important;
+    margin-bottom: 2px !important;
+}
+
+.ybt-payment-value-modern {
+    display: block !important;
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 600 !important;
+    color: var(--redesign-navy) !important;
+    font-size: 0.92rem !important;
+}
+
+/* ================================================================
+   ANNOUNCEMENTS
+   ================================================================ */
+
+.ybt-glass-card.border-start {
+    border-left: 3px solid var(--redesign-teal) !important;
+    background: var(--redesign-white) !important;
+    border-radius: 0 var(--r-radius-md) var(--r-radius-md) 0 !important;
+}
+
+/* ================================================================
+   INFO CARDS (Profile, etc.)
+   ================================================================ */
+
+.info-card-header {
+    background: var(--redesign-cloud) !important;
+    border-bottom: 1px solid var(--redesign-mist) !important;
+    border-radius: var(--r-radius-lg) var(--r-radius-lg) 0 0 !important;
+    padding: var(--r-space-md) var(--r-space-lg) !important;
+}
+
+.info-card-header h5 {
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 700 !important;
+    color: var(--redesign-navy) !important;
+}
+
+.info-card-body {
+    padding: var(--r-space-lg) !important;
+}
+
+/* ================================================================
+   LOGIN / REGISTER / RESET PAGES
+   ================================================================ */
+
+.ybt-login-wrapper {
+    background: var(--redesign-cloud) !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.ybt-login-wrapper .ybt-card,
+.ybt-login-wrapper .card {
+    background: var(--redesign-white) !important;
+    border: none !important;
+    border-radius: var(--r-radius-xl) !important;
+    box-shadow: var(--r-shadow-lg) !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+.ybt-login-wrapper .ybt-card::before,
+.ybt-login-wrapper .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--redesign-teal), var(--redesign-gold));
+}
+
+.ybt-login-wrapper .card-title,
+.ybt-login-wrapper h2 {
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 700 !important;
+    color: var(--redesign-navy) !important;
+}
+
+.ybt-login-wrapper .h4 {
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 800 !important;
+    color: var(--redesign-navy) !important;
+    letter-spacing: -0.02em;
+}
+
+/* Reset page */
+.ybt-reset-card {
+    background: var(--redesign-white) !important;
+    border-radius: var(--r-radius-xl) !important;
+    box-shadow: var(--r-shadow-lg) !important;
+    border: none !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.ybt-reset-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--redesign-teal), var(--redesign-gold));
+}
+
+.ybt-reset-page-container {
+    background: var(--redesign-cloud) !important;
+}
+
+/* ================================================================
+   ANONYMOUS PAGE
+   ================================================================ */
+
+.ybt-anon-wrapper {
+    background: var(--redesign-cloud) !important;
+    padding: var(--r-space-2xl) 0 !important;
+}
+
+.ybt-anon-wrapper .ybt-header {
+    background: linear-gradient(135deg, var(--redesign-teal-deep) 0%, var(--redesign-teal) 100%) !important;
+    border-radius: var(--r-radius-xl) var(--r-radius-xl) 0 0 !important;
+    padding: var(--r-space-2xl) !important;
+}
+
+.ybt-anon-wrapper .card {
+    border: none !important;
+    border-radius: var(--r-radius-xl) !important;
+    box-shadow: var(--r-shadow-xl) !important;
+    overflow: hidden !important;
+}
+
+.masked-tracking {
+    font-family: var(--ybt-font-mono) !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.05em !important;
+    color: #64748B !important;
+    background: var(--redesign-cloud) !important;
+    padding: 4px 10px !important;
+    border-radius: var(--r-radius-sm) !important;
+    border: 1px solid var(--redesign-mist) !important;
+}
+
+/* ================================================================
+   CHAT PAGE
+   ================================================================ */
+
+.ybt-chat-container {
+    border-radius: var(--r-radius-xl) !important;
+    overflow: hidden !important;
+    box-shadow: var(--r-shadow-lg) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+}
+
+.ybt-chat-header {
+    background: var(--redesign-white) !important;
+    border-bottom: 1px solid var(--redesign-mist) !important;
+}
+
+/* ================================================================
+   PREMIUM PAGE
+   ================================================================ */
+
+.ybt-premium-wrap {
+    max-width: 860px !important;
+}
+
+.ybt-premium-banner {
+    border-radius: var(--r-radius-xl) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.ybt-premium-banner::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -50% !important;
+    right: -20% !important;
+    width: 300px !important;
+    height: 300px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-radius: 50% !important;
+    pointer-events: none !important;
+}
+
+.ybt-premium-card {
+    background: var(--redesign-white) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border-radius: var(--r-radius-lg) !important;
+    box-shadow: var(--r-shadow-sm) !important;
+}
+
+.ybt-premium-card h3 {
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 700 !important;
+    color: var(--redesign-navy) !important;
+}
+
+.ybt-premium-btn {
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 600 !important;
+    border-radius: var(--r-radius-sm) !important;
+    transition: all 0.2s ease !important;
+}
+
+.ybt-premium-btn-primary {
+    background: var(--redesign-teal) !important;
+}
+
+.ybt-premium-btn-primary:hover {
+    background: var(--redesign-teal-deep) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ================================================================
+   PULSE DOT — Live indicator
+   ================================================================ */
+
+.ybt-pulse-dot {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    background: #10B981 !important;
+    animation: pulse-dot 2s ease-in-out infinite !important;
+    position: relative !important;
+}
+
+.ybt-pulse-dot::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: -3px !important;
+    border-radius: 50% !important;
+    border: 2px solid #10B981 !important;
+    animation: pulse-ring 2s ease-in-out infinite !important;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ================================================================
+   STATUS BADGE MODERN
+   ================================================================ */
+
+.ybt-status-badge-modern {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 4px 12px !important;
+    border-radius: var(--r-radius-full) !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    font-family: var(--ybt-font-display) !important;
+}
+
+.ybt-status-badge-modern.completed {
+    background: rgba(16, 185, 129, 0.1) !important;
+    color: #065F46 !important;
+}
+
+/* ================================================================
+   UPDATE BANNER
+   ================================================================ */
+
+.ybt-update-banner {
+    background: linear-gradient(135deg, var(--redesign-teal-deep), var(--redesign-teal)) !important;
+    color: white !important;
+    border-radius: var(--r-radius-lg) !important;
+    border: none !important;
+    box-shadow: var(--r-shadow-teal) !important;
+}
+
+/* ================================================================
+   ANIMATIONS
+   ================================================================ */
+
+.animate-up {
+    animation: redesign-fade-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+}
+
+.animate-fade-in-up {
+    animation: redesign-fade-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+}
+
+@keyframes redesign-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stagger children */
+.ybt-stats-grid-modern > *:nth-child(1) { animation-delay: 0.02s; }
+.ybt-stats-grid-modern > *:nth-child(2) { animation-delay: 0.06s; }
+.ybt-stats-grid-modern > *:nth-child(3) { animation-delay: 0.10s; }
+.ybt-stats-grid-modern > *:nth-child(4) { animation-delay: 0.14s; }
+.ybt-stats-grid-modern > *:nth-child(5) { animation-delay: 0.18s; }
+.ybt-stats-grid-modern > *:nth-child(6) { animation-delay: 0.22s; }
+
+/* ================================================================
+   EMPTY STATES — Invitations to act
+   ================================================================ */
+
+.ybt-dashboard-enhanced .p-5.text-center.text-muted,
+.ybt-dashboard-wrapper .p-5.text-center.text-muted {
+    padding: var(--r-space-4xl) var(--r-space-lg) !important;
+}
+
+.ybt-dashboard-enhanced .p-5.text-center.text-muted h4,
+.ybt-dashboard-wrapper .p-5.text-center.text-muted h4 {
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 700 !important;
+    color: var(--redesign-navy) !important;
+    margin-bottom: 8px !important;
+}
+
+.ybt-dashboard-enhanced .p-5.text-center.text-muted p,
+.ybt-dashboard-wrapper .p-5.text-center.text-muted p {
+    color: #94A3B8 !important;
+    font-size: 0.9rem !important;
+}
+
+/* ================================================================
+   ADMIN NOTES BUBBLE
+   ================================================================ */
+
+.admin-notes-bubble {
+    background: #FFFBEB !important;
+    border-left: 3px solid var(--redesign-gold) !important;
+    border-radius: 0 var(--r-radius-sm) var(--r-radius-sm) 0 !important;
+    padding: 8px 12px !important;
+    font-size: 0.82rem !important;
+    color: #78350F !important;
+    line-height: 1.5 !important;
+}
+
+/* ================================================================
+   SCROLLBAR — Refined
+   ================================================================ */
+
+.ybt-dashboard-enhanced ::-webkit-scrollbar,
+.ybt-dashboard-wrapper ::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+}
+
+.ybt-dashboard-enhanced ::-webkit-scrollbar-track,
+.ybt-dashboard-wrapper ::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+.ybt-dashboard-enhanced ::-webkit-scrollbar-thumb,
+.ybt-dashboard-wrapper ::-webkit-scrollbar-thumb {
+    background: #CBD5E1 !important;
+    border-radius: 3px !important;
+}
+
+.ybt-dashboard-enhanced ::-webkit-scrollbar-thumb:hover,
+.ybt-dashboard-wrapper ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8 !important;
+}
+
+/* ================================================================
+   THUMBNAILS
+   ================================================================ */
+
+.ybt-thumb {
+    border-radius: var(--r-radius-sm) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.ybt-thumb:hover {
+    transform: scale(1.05) !important;
+    box-shadow: var(--r-shadow-md) !important;
+}
+
+/* ================================================================
+   PAGINATION
+   ================================================================ */
+
+.page-numbers {
+    font-family: var(--ybt-font-display) !important;
+    font-weight: 600 !important;
+}
+
+.page-numbers.current {
+    background: var(--redesign-teal) !important;
+    color: white !important;
+    border-radius: var(--r-radius-sm) !important;
+}
+
+/* ================================================================
+   MODALS — Glass backdrop
+   ================================================================ */
+
+.glass-card[style*="position:fixed"],
+.glass-card[style*="z-index:9999"] {
+    background: var(--redesign-white) !important;
+    border-radius: var(--r-radius-xl) !important;
+    box-shadow: var(--r-shadow-xl) !important;
+    border: none !important;
+}
+
+/* ================================================================
+   PRINT STYLES
+   ================================================================ */
+
+@media print {
+    .ybt-dashboard-enhanced,
+    .ybt-dashboard-wrapper {
+        background: white !important;
+    }
+    .glass-card,
+    .ybt-glass-card {
+        box-shadow: none !important;
+        border: 1px solid #E2E8F0 !important;
+    }
+}
+
+/* ================================================================
+   AUTH PAGES — Login, Register, Reset Password
+   ================================================================ */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #F0FDFA 0%, #ECFEFF 40%, #F0F9FF 100%);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-page::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(11, 122, 112, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.auth-page::after {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(212, 168, 67, 0.04) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0B7A70, #D4A843);
+}
+
+.auth-header {
+    text-align: center;
+    padding: 40px 32px 0;
+}
+
+.auth-header img {
+    max-height: 52px;
+    margin-bottom: 20px;
+}
+
+.auth-header h1 {
+    font-family: var(--ybt-font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+.auth-header h2 {
+    font-family: var(--ybt-font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+    margin: 0 0 4px;
+}
+
+.auth-header p {
+    font-size: 0.9rem;
+    color: #64748B;
+    margin: 0;
+}
+
+.auth-body {
+    padding: 32px;
+}
+
+.auth-body .form-label {
+    font-family: var(--ybt-font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.auth-body .form-control {
+    border-radius: 10px;
+    border: 1.5px solid #E2E8F0;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-body .form-control:focus {
+    border-color: var(--redesign-teal);
+    box-shadow: 0 0 0 3px rgba(11, 122, 112, 0.08);
+}
+
+.auth-body .btn-primary {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-family: var(--ybt-font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: linear-gradient(135deg, var(--redesign-teal), #0D9488);
+    border: none;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(11, 122, 112, 0.2);
+}
+
+.auth-body .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(11, 122, 112, 0.3);
+    background: linear-gradient(135deg, #064E3B, #096056);
+}
+
+.auth-extras {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.auth-extras .form-check-label {
+    font-size: 0.82rem;
+    color: #64748B;
+}
+
+.auth-extras a {
+    font-size: 0.82rem;
+    color: var(--redesign-teal);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-extras a:hover {
+    color: #064E3B;
+}
+
+.auth-footer {
+    text-align: center;
+    padding: 0 32px 32px;
+}
+
+.auth-footer p {
+    font-size: 0.85rem;
+    color: #64748B;
+    margin-bottom: 4px;
+}
+
+.auth-footer a {
+    color: var(--redesign-teal);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.auth-footer a:hover {
+    color: #064E3B;
+}
+
+.auth-footer .guest-link {
+    font-size: 0.8rem;
+    color: #94A3B8;
+}
+
+.strength-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: #E2E8F0;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s ease, background 0.3s ease;
+    width: 0;
+}
+
+.strength-fill.weak { width: 33%; background: #EF4444; }
+.strength-fill.medium { width: 66%; background: #F59E0B; }
+.strength-fill.strong { width: 100%; background: #10B981; }
+
+.strength-text {
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        border-radius: 16px;
+    }
+    .auth-header {
+        padding: 32px 24px 0;
+    }
+    .auth-body {
+        padding: 24px;
+    }
+    .auth-footer {
+        padding: 0 24px 24px;
+    }
+}
+
+/* ================================================================
+   RESPONSIVE — Mobile refinements
+   ================================================================ */
+
+@media (max-width: 768px) {
+    .ybt-stats-grid-modern {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: var(--r-space-sm) !important;
+    }
+
+    .ybt-stat-value-modern {
+        font-size: 1.5rem !important;
+    }
+
+    .ybt-stat-card-modern {
+        padding: var(--r-space-md) !important;
+    }
+
+    .ybt-stat-icon-modern {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 0.9rem !important;
+    }
+
+    .journey-container {
+        flex-wrap: wrap !important;
+        gap: var(--r-space-md) !important;
+        justify-content: center !important;
+    }
+
+    .journey-container::before {
+        display: none !important;
+    }
+
+    .journey-step {
+        flex: 0 0 45% !important;
+    }
+
+    .journey-blob {
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    .ybt-dashboard-enhanced h1,
+    .ybt-dashboard-wrapper h1 {
+        font-size: 1.5rem !important;
+    }
+
+    .ybt-warehouse-card-modern,
+    .ybt-payment-card-modern {
+        margin-bottom: var(--r-space-md) !important;
+    }
+
+    .container.py-4,
+    .container {
+        padding-left: var(--r-space-md) !important;
+        padding-right: var(--r-space-md) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .ybt-stats-grid-modern {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .journey-step {
+        flex: 0 0 100% !important;
+    }
+
+    .ybt-dashboard-enhanced .d-flex.justify-content-between {
+        flex-direction: column !important;
+        gap: var(--r-space-md) !important;
+    }
+}
+
+/* ================================================================
+   FOCUS STATES — Accessibility
+   ================================================================ */
+
+.ybt-dashboard-enhanced a:focus-visible,
+.ybt-dashboard-wrapper a:focus-visible,
+.ybt-dashboard-enhanced button:focus-visible,
+.ybt-dashboard-wrapper button:focus-visible,
+.ybt-dashboard-enhanced input:focus-visible,
+.ybt-dashboard-wrapper input:focus-visible {
+    outline: 2px solid var(--redesign-teal) !important;
+    outline-offset: 2px !important;
+}
+
+/* ================================================================
+   REDUCED MOTION
+   ================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-up,
+    .animate-fade-in-up {
+        animation: none !important;
+    }
+
+    .ybt-stat-card-modern:hover,
+    .glass-card:hover,
+    .ybt-glass-card:hover,
+    .ybt-address-copy-card-modern:hover,
+    .btn:hover {
+        transform: none !important;
+    }
+
+    .ybt-pulse-dot {
+        animation: none !important;
+    }
+
+    .ybt-pulse-dot::after {
+        animation: none !important;
+    }
+}

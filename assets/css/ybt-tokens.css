@@ -1,0 +1,418 @@
+/**
+ * YBT Premium Design System — Glassmorphism & Modern Clean
+ * Apple-like aesthetic with green & gold brand identity
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    /* ================================================================
+       BRAND PALETTE — Sophisticated Teal & Gold
+       ================================================================ */
+    --ybt-green: #0B7A70;
+    --ybt-green-hover: #096056;
+    --ybt-green-light: #5EEAD4;
+    --ybt-green-lighter: #CCFBF1;
+    --ybt-gold: #D4A843;
+    --ybt-gold-hover: #B8942E;
+    --ybt-gold-light: #FEF3C7;
+
+    /* ================================================================
+       CORE DESIGN TOKENS
+       ================================================================ */
+
+    /* Primary — Deep Teal */
+    --ybt-primary: #0B7A70;
+    --ybt-primary-dark: #096056;
+    --ybt-primary-light: #0D9488;
+    --ybt-primary-subtle: #F0FDFA;
+    --ybt-primary-muted: rgba(11, 122, 112, 0.08);
+
+    /* Secondary — Indigo */
+    --ybt-secondary: #6366F1;
+    --ybt-secondary-light: #A5B4FC;
+    --ybt-secondary-dark: #4F46E5;
+
+    /* Status */
+    --ybt-success: #10B981;
+    --ybt-success-light: #D1FAE5;
+    --ybt-success-subtle: #ECFDF5;
+    --ybt-warning: #F59E0B;
+    --ybt-warning-light: #FEF3C7;
+    --ybt-warning-subtle: #FFFBEB;
+    --ybt-danger: #EF4444;
+    --ybt-danger-light: #FEE2E2;
+    --ybt-danger-subtle: #FEF2F2;
+    --ybt-info: #3B82F6;
+    --ybt-info-light: #DBEAFE;
+    --ybt-info-subtle: #EFF6FF;
+
+    /* Neutrals — Warm, clean slate */
+    --ybt-bg-main: #F5F7FA;
+    --ybt-bg-card: rgba(255, 255, 255, 0.72);
+    --ybt-bg-sidebar: #0F172A;
+    --ybt-bg-input: rgba(255, 255, 255, 0.6);
+    --ybt-bg-hover: rgba(241, 245, 249, 0.7);
+    --ybt-bg-elevated: rgba(255, 255, 255, 0.85);
+
+    /* Text */
+    --ybt-text-primary: #0F172A;
+    --ybt-text-secondary: #475569;
+    --ybt-text-muted: #94A3B8;
+    --ybt-text-inverse: #FFFFFF;
+
+    /* Borders — Frosted glass borders */
+    --ybt-border: rgba(226, 232, 240, 0.6);
+    --ybt-border-light: rgba(241, 245, 249, 0.5);
+    --ybt-border-focus: #0B7A70;
+
+    /* Shadows — Soft, layered, premium */
+    --ybt-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+    --ybt-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --ybt-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    --ybt-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --ybt-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.10);
+    --ybt-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.12);
+    --ybt-shadow-primary: 0 8px 32px rgba(13, 148, 136, 0.18);
+    --ybt-shadow-colored: 0 12px 40px rgba(13, 148, 136, 0.22);
+    --ybt-shadow-gold: 0 8px 32px rgba(212, 168, 67, 0.18);
+    --ybt-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    --ybt-shadow-glass-lg: 0 16px 48px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+
+    /* Gradients */
+    --ybt-gradient-primary: linear-gradient(135deg, #0B7A70 0%, #0D9488 50%, #0891B2 100%);
+    --ybt-gradient-success: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    --ybt-gradient-gold: linear-gradient(135deg, #D4A843 0%, #E5B94E 50%, #F5C842 100%);
+    --ybt-gradient-warning: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    --ybt-gradient-indigo: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+    --ybt-gradient-hero: linear-gradient(135deg, #0B7A70 0%, #0D9488 40%, #0891B2 100%);
+    --ybt-gradient-dark: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    --ybt-gradient-surface: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(245,247,250,0.8) 100%);
+    --ybt-gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.3) 100%);
+    --ybt-gradient-glass-dark: linear-gradient(135deg, rgba(13,148,136,0.05) 0%, rgba(212,168,67,0.03) 100%);
+    --ybt-gradient-header: linear-gradient(135deg, #0B7A70 0%, #0D9488 50%, #0891B2 100%);
+
+    /* Radius — Apple-like, generous */
+    --ybt-radius-xs: 6px;
+    --ybt-radius-sm: 8px;
+    --ybt-radius: 12px;
+    --ybt-radius-lg: 16px;
+    --ybt-radius-xl: 20px;
+    --ybt-radius-2xl: 24px;
+    --ybt-radius-3xl: 28px;
+    --ybt-radius-full: 9999px;
+
+    /* Spacing */
+    --ybt-space-1: 4px;
+    --ybt-space-2: 8px;
+    --ybt-space-3: 12px;
+    --ybt-space-4: 16px;
+    --ybt-space-5: 20px;
+    --ybt-space-6: 24px;
+    --ybt-space-7: 28px;
+    --ybt-space-8: 32px;
+    --ybt-space-9: 36px;
+    --ybt-space-10: 40px;
+    --ybt-space-12: 48px;
+    --ybt-space-16: 64px;
+
+    /* Typography */
+    --ybt-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --ybt-font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+    /* Transitions — Smooth, Apple-like */
+    --ybt-transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ybt-transition-fast: all 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ybt-transition-slow: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ybt-transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ybt-transition-bounce: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Glassmorphism — Core tokens */
+    --ybt-glass-bg: rgba(255, 255, 255, 0.72);
+    --ybt-glass-bg-heavy: rgba(255, 255, 255, 0.85);
+    --ybt-glass-bg-light: rgba(255, 255, 255, 0.45);
+    --ybt-glass-border: rgba(255, 255, 255, 0.35);
+    --ybt-glass-border-strong: rgba(255, 255, 255, 0.5);
+    --ybt-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    --ybt-glass-blur: blur(20px);
+    --ybt-glass-blur-heavy: blur(40px);
+
+    /* ================================================================
+       BACKWARD-COMPATIBLE ALIASES
+       ================================================================ */
+    --brand-green-primary: #0B7A70;
+    --brand-green-hover: #096056;
+    --brand-green-light: #5EEAD4;
+    --brand-green-lighter: #CCFBF1;
+    --brand-green-dark: #047857;
+    --brand-green-h: 174;
+    --brand-green-s: 72%;
+    --brand-green-l: 31%;
+    --brand-gold-primary: #D4A843;
+    --brand-gold-hover: #B8942E;
+    --brand-gold-light: #FEF3C7;
+    --brand-gold: #D4A843;
+    --brand-gold-dark: #B8942E;
+    --primary-color: var(--ybt-primary);
+    --primary-hover: var(--ybt-primary-dark);
+    --primary-light: var(--ybt-primary-light);
+    --secondary-color: #6366F1;
+    --secondary-hover: #4F46E5;
+    --success-color: var(--ybt-success);
+    --success-light: var(--ybt-success-light);
+    --warning-color: var(--ybt-gold);
+    --warning-light: var(--ybt-gold-light);
+    --danger-color: #EF4444;
+    --danger-light: #FEE2E2;
+    --info-color: #3B82F6;
+    --info-light: #DBEAFE;
+    --bg-primary: #ffffff;
+    --bg-secondary: #F8FAFC;
+    --bg-tertiary: #F1F5F9;
+    --border-color: #E2E8F0;
+    --border-light: #F1F5F9;
+    --bg-gradient: linear-gradient(135deg, #F0FDFA 0%, #F0F9FF 100%);
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    --text-on-primary: #ffffff;
+    --text-on-gold: #0F172A;
+    --shadow-sm: var(--ybt-shadow-sm);
+    --shadow-md: var(--ybt-shadow-md);
+    --shadow-lg: var(--ybt-shadow-lg);
+    --shadow-xl: var(--ybt-shadow-xl);
+    --card-shadow: var(--ybt-shadow);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+    --transition-fast: 120ms ease;
+    --transition-normal: 200ms ease;
+    --transition-slow: 350ms ease;
+    --font-family: var(--ybt-font);
+
+    /* ================================================================
+       TEMPLATE-LEVEL VARIABLES (consolidated from admin/user templates)
+       ================================================================ */
+    --ybt-primary-rgb: 11, 122, 112;
+    --ybt-secondary-rgb: 8, 145, 178;
+    --ybt-gold-rgb: 212, 168, 67;
+    --ybt-danger-rgb: 239, 68, 68;
+    --ybt-cyan-rgb: 8, 145, 178;
+    --ybt-bg: #f0f4f8;
+    --ybt-bg-light: #F3F4F6;
+    --ybt-text: #1e293b;
+    --ybt-text-dark: #1F2937;
+    --ybt-text-light: #4B5563;
+    --ybt-heading: #0f172a;
+    --ybt-white: #FFFFFF;
+    --ybt-cyan: #0891B2;
+    --ybt-primary-cyan: #0891B2;
+    --ybt-accent: #D4A843;
+    --ybt-accent-light: #E5BE6A;
+    --ybt-blur: blur(18px);
+    --ybt-card-bg: rgba(255, 255, 255, 0.6);
+    --ybt-card-border: rgba(255, 255, 255, 0.5);
+    --ybt-card-shadow: 0 8px 32px rgba(13, 148, 136, 0.1);
+    --ybt-inset-bg: rgba(13, 148, 136, 0.05);
+    --ybt-glass-bg-solid: rgba(255, 255, 255, 0.75);
+    --ybt-bg-glass: rgba(255, 255, 255, 0.72);
+    --ybt-bg-glass-hover: rgba(255, 255, 255, 0.82);
+    --ybt-border-glass: rgba(255, 255, 255, 0.45);
+    --ybt-shadow-glass-hover: 0 12px 40px rgba(13, 148, 136, 0.18);
+    --ybt-badge-active-bg: rgba(16, 185, 129, 0.15);
+    --ybt-badge-active-text: #065f46;
+    --ybt-badge-inactive-bg: rgba(100, 116, 139, 0.15);
+    --ybt-badge-inactive-text: #475569;
+    --ybt-code-bg: #1e293b;
+    --ybt-code-text: #e2e8f0;
+    --ybt-pre-bg: #f1f5f9;
+    --ybt-admin-msg: #0B7A70;
+    --ybt-user-msg: #ffffff;
+    --ybt-chat-bg: rgba(255, 255, 255, 0.08);
+    --ybt-chat-border: rgba(255, 255, 255, 0.18);
+    --ybt-invoice-border: 1px solid rgba(255, 255, 255, 0.45);
+    --ybt-page-bg: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 50%, #f0f9ff 100%);
+    --ybt-msg-glass-bg: rgba(255, 255, 255, 0.15);
+    --ybt-msg-glass-border: rgba(255, 255, 255, 0.3);
+    --ybt-msg-glass-shadow: rgba(31, 38, 135, 0.37);
+    --ybt-smart-border: 1px solid rgba(255, 255, 255, 0.45);
+    --ybt-smart-bg-gradient: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 50%, #f0f9ff 100%);
+    --ybt-notify-bg: #0f172a;
+    --ybt-notify-glass-bg: rgba(255, 255, 255, 0.08);
+    --ybt-notify-glass-border: rgba(255, 255, 255, 0.15);
+    --ybt-notify-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --ybt-notify-text: #e2e8f0;
+    --ybt-notify-text-muted: #94a3b8;
+    --ybt-input-bg: rgba(255, 255, 255, 0.7);
+    --ybt-input-border: rgba(13, 148, 136, 0.25);
+    --ybt-warning-bg: #fff3cd;
+    --ybt-warning-border: #ffeaa7;
+    --ybt-warning-text: #856404;
+    --primary-teal: #0B7A70;
+    --cyan: #0891B2;
+    --gold: #D4A843;
+    --color-gray-50: #f8fafc;
+    --color-gray-100: #f1f5f9;
+    --color-gray-200: #e2e8f0;
+    --color-gray-300: #cbd5e1;
+    --color-gray-400: #94a3b8;
+    --color-gray-500: #64748b;
+    --color-gray-600: #475569;
+    --color-gray-700: #334155;
+    --color-gray-800: #1e293b;
+    --color-gray-900: #0f172a;
+    --color-success: #16a34a;
+    --color-warning: #ea580c;
+    --bg-glass: rgba(255, 255, 255, 0.7);
+    --border-glass: rgba(255, 255, 255, 0.5);
+    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --brand-green: hsl(145, 63%, 42%);
+
+    /* =========================================================================
+       SEMANTIC DESIGN TOKENS (3-tier hierarchy: brand → semantic → component)
+       ========================================================================= */
+    --color-primary: var(--ybt-primary);
+    --color-primary-foreground: var(--ybt-text-inverse);
+    --color-primary-hover: var(--ybt-primary-dark);
+
+    --color-secondary: var(--ybt-secondary);
+    --color-secondary-foreground: var(--ybt-text-inverse);
+
+    --color-destructive: var(--ybt-danger);
+    --color-destructive-foreground: var(--ybt-text-inverse);
+
+    --color-success: var(--ybt-success);
+    --color-success-foreground: var(--ybt-text-inverse);
+
+    --color-warning: var(--ybt-warning);
+    --color-warning-foreground: var(--ybt-text-primary);
+
+    --color-info: var(--ybt-info);
+    --color-info-foreground: var(--ybt-text-inverse);
+
+    --color-background: var(--ybt-bg-main);
+    --color-foreground: var(--ybt-text-primary);
+
+    --color-muted: #F1F5F9;
+    --color-muted-foreground: #64748B;
+
+    --color-accent: var(--ybt-gold);
+    --color-accent-foreground: var(--ybt-text-primary);
+
+    --color-card: #FFFFFF;
+    --color-card-foreground: var(--ybt-text-primary);
+
+    --color-border: #E2E8F0;
+    --color-ring: var(--ybt-primary);
+    --color-ring-offset: #FFFFFF;
+
+    --color-surface: #FFFFFF;
+    --color-surface-elevated: var(--ybt-bg-elevated);
+
+    /* =========================================================================
+       ANIMATION TOKENS (centralized)
+       ========================================================================= */
+    --animate-fade-in: ybt-fade-in 0.2s ease-out;
+    --animate-fade-out: ybt-fade-out 0.2s ease-in;
+    --animate-slide-in-up: ybt-slide-in-up 0.3s ease-out;
+    --animate-slide-in-down: ybt-slide-in-down 0.3s ease-out;
+    --animate-slide-in-right: ybt-slide-in-right 0.3s ease-out;
+    --animate-scale-in: ybt-scale-in 0.2s ease-out;
+    --animate-pulse: ybt-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --animate-float: ybt-float 4s ease-in-out infinite;
+    --animate-spin: ybt-spin 1s linear infinite;
+    --animate-shimmer: ybt-shimmer 1.5s infinite;
+
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-slow: 400ms;
+    --duration-slower: 600ms;
+
+    --ease-default: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    @keyframes ybt-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes ybt-fade-out {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+    @keyframes ybt-slide-in-up {
+        from { transform: translateY(20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes ybt-slide-in-down {
+        from { transform: translateY(-10px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes ybt-slide-in-right {
+        from { transform: translateX(30px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes ybt-scale-in {
+        from { transform: scale(0.95); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes ybt-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+    @keyframes ybt-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    @keyframes ybt-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    @keyframes ybt-shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+
+    /* =========================================================================
+       PREMIUM TIER TOKENS
+       ========================================================================= */
+    /* Free tier */
+    --ybt-tier-free-bg: #F8FAFC;
+    --ybt-tier-free-border: #E2E8F0;
+    --ybt-tier-free-text: #64748B;
+    --ybt-tier-free-badge-bg: #F1F5F9;
+    --ybt-tier-free-badge-text: #475569;
+
+    /* Premium tier — gold/amber accents */
+    --ybt-tier-premium-bg: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    --ybt-tier-premium-border: #FCD34D;
+    --ybt-tier-premium-text: #92400E;
+    --ybt-tier-premium-badge-bg: linear-gradient(135deg, #F59E0B, #D97706);
+    --ybt-tier-premium-badge-text: #FFFBEB;
+    --ybt-tier-premium-glow: rgba(245, 158, 11, 0.3);
+    --ybt-tier-premium-shadow: 0 4px 24px rgba(245, 158, 11, 0.15);
+
+    /* Enterprise tier — gold/royal accents */
+    --ybt-tier-enterprise-bg: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 50%, #FEF3C7 100%);
+    --ybt-tier-enterprise-border: #FBBF24;
+    --ybt-tier-enterprise-text: #78350F;
+    --ybt-tier-enterprise-badge-bg: linear-gradient(135deg, #D4A843, #B8860B, #D4A843);
+    --ybt-tier-enterprise-badge-text: #FFFBEB;
+    --ybt-tier-enterprise-glow: rgba(212, 168, 67, 0.4);
+    --ybt-tier-enterprise-shadow: 0 4px 32px rgba(212, 168, 67, 0.25);
+
+    /* Premium card styles */
+    --ybt-premium-card-bg: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,251,235,0.9));
+    --ybt-premium-card-border: rgba(245, 158, 11, 0.25);
+    --ybt-premium-card-shadow: 0 8px 32px rgba(245, 158, 11, 0.1);
+    --ybt-premium-hero-gradient: linear-gradient(135deg, #0B7A70 0%, #059669 30%, #D4A843 100%);
+    --ybt-premium-section-bg: linear-gradient(180deg, rgba(255,251,235,0.5) 0%, rgba(255,255,255,0) 100%);
+
+    /* Tier badge sizes */
+    --ybt-badge-premium-padding: 4px 12px;
+    --ybt-badge-premium-radius: 20px;
+    --ybt-badge-premium-font: 600 11px/1.4 'Inter', sans-serif;
+}
