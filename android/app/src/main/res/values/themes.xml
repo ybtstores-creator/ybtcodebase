@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme (Compose handles most theming; this is the pre-Compose splash/launch theme) -->
+    <style name="Theme.YbtPackingService" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
+    </style>
+
+    <!-- Branded splash theme: green background, shown instantly before Compose draws -->
+    <style name="Theme.YbtPackingService.Splash" parent="Theme.YbtPackingService">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:statusBarColor">#2E7D32</item>
+        <item name="android:navigationBarColor">#2E7D32</item>
+    </style>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backup rules: never back up the encrypted token store -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="ybt_secure_prefs.xml" />
+        <exclude domain="database" path="ybt_cache.db" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="ybt_secure_prefs.xml" />
+        <exclude domain="database" path="ybt_cache.db" />
+    </device-transfer>
+</data-extraction-rules>
